@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>💀 SkullMap — Multi-Cloud Attack Chain Intelligence</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg'><text y='32' font-size='32'>💀</text></svg>"/>
+  <style>
+    :root {
+      --red:    #e74c3c;
+      --red2:   #c0392b;
+      --dark:   #0a0a0a;
+      --dark2:  #111111;
+      --dark3:  #1a1a1a;
+      --dark4:  #222222;
+      --border: #2a2a2a;
+      --text:   #eeeeee;
+      --dim:    #888888;
+      --green:  #2ecc71;
+      --orange: #e67e22;
+      --yellow: #f1c40f;
+      --cyan:   #1abc9c;
+    }
+    *{margin:0;padding:0;box-sizing:border-box;}
+    html{scroll-behavior:smooth;}
+    body{
+      background:var(--dark);
+      color:var(--text);
+      font-family:'Segoe UI',system-ui,sans-serif;
+      overflow-x:hidden;
+    }
+
+    /* ── Scan lines overlay ── */
+    body::before{
+      content:'';
+      position:fixed;inset:0;
+      background:repeating-linear-gradient(
+        0deg,transparent,transparent 2px,
+        rgba(0,0,0,.15) 2px,rgba(0,0,0,.15) 4px
+      );
+      pointer-events:none;z-index:9999;
+    }
+
+    /* ── NAV ── */
+    nav{
+      position:fixed;top:0;width:100%;
+      background:rgba(10,10,10,.95);
+      border-bottom:1px solid var(--border);
+      backdrop-filter:blur(10px);
+      z-index:100;
+      display:flex;align-items:center;
+      justify-content:space-between;
+      padding:0 2rem;height:60px;
+    }
+    .nav-brand{
+      display:flex;align-items:center;gap:.7rem;
+      font-size:1.2rem;font-weight:700;color:var(--red);
+      text-decoration:none;letter-spacing:1px;
+    }
+    .nav-links{display:flex;gap:2rem;}
+    .nav-links a{
+      color:var(--dim);text-decoration:none;
+      font-size:.9rem;transition:color .2s;
+    }
+    .nav-links a:hover{color:var(--red);}
+    .nav-cta{
+      background:var(--red);color:#fff;
+      padding:.45rem 1.2rem;border-radius:4px;
+      text-decoration:none;font-size:.9rem;font-weight:600;
+      transition:background .2s;
+    }
+    .nav-cta:hover{background:var(--red2);}
+
+    /* ── HERO ── */
+    .hero{
+      min-height:100vh;
+      display:flex;flex-direction:column;
+      align-items:center;justify-content:center;
+      text-align:center;padding:6rem 2rem 4rem;
+      position:relative;overflow:hidden;
+    }
+    .hero-bg{
+      position:absolute;inset:0;
+      background:
+        radial-gradient(ellipse 60% 50% at 50% 0%,
+          rgba(231,76,60,.12) 0%, transparent 70%);
+      pointer-events:none;
+    }
+    .skull-ascii{
+      font-family:'Courier New',monospace;
+      font-size:.85rem;line-height:1.3;
+      color:var(--red);
+      text-shadow:0 0 20px rgba(231,76,60,.5);
+      margin-bottom:2rem;
+      animation:flicker 4s infinite;
+    }
+    @keyframes flicker{
+      0%,96%,100%{opacity:1;}
+      97%{opacity:.7;}
+      98%{opacity:1;}
+      99%{opacity:.5;}
+    }
+    .hero h1{
+      font-size:clamp(2.5rem,6vw,4.5rem);
+      font-weight:800;letter-spacing:-1px;
+      line-height:1.1;margin-bottom:1rem;
+    }
+    .hero h1 span{color:var(--red);}
+    .hero-sub{
+      font-size:1.15rem;color:var(--dim);
+      max-width:600px;margin:.5rem auto 2rem;
+    }
+    .hero-tags{
+      display:flex;flex-wrap:wrap;gap:.6rem;
+      justify-content:center;margin-bottom:2.5rem;
+    }
+    .tag{
+      background:var(--dark3);border:1px solid var(--border);
+      padding:.3rem .8rem;border-radius:20px;
+      font-size:.8rem;color:var(--dim);
+    }
+    .tag.red{border-color:var(--red);color:var(--red);}
+    .hero-btns{display:flex;gap:1rem;flex-wrap:wrap;justify-content:center;}
+    .btn-primary{
+      background:var(--red);color:#fff;
+      padding:.75rem 2rem;border-radius:6px;
+      text-decoration:none;font-weight:700;font-size:1rem;
+      transition:all .2s;border:2px solid var(--red);
+    }
+    .btn-primary:hover{background:transparent;color:var(--red);}
+    .btn-secondary{
+      background:transparent;color:var(--text);
+      padding:.75rem 2rem;border-radius:6px;
+      text-decoration:none;font-weight:600;font-size:1rem;
+      border:2px solid var(--border);transition:all .2s;
+    }
+    .btn-secondary:hover{border-color:var(--red);color:var(--red);}
+
+    /* ── STATS BAR ── */
+    .stats-bar{
+      background:var(--dark2);border-top:1px solid var(--border);
+      border-bottom:1px solid var(--border);
+      padding:1.5rem 2rem;
+      display:flex;justify-content:center;gap:4rem;
+      flex-wrap:wrap;
+    }
+    .stat{text-align:center;}
+    .stat-num{
+      font-size:2rem;font-weight:800;color:var(--red);
+      display:block;font-family:'Courier New',monospace;
+    }
+    .stat-lbl{font-size:.8rem;color:var(--dim);}
+
+    /* ── SECTIONS ── */
+    section{padding:5rem 2rem;}
+    .container{max-width:1100px;margin:0 auto;}
+    .section-title{
+      font-size:2rem;font-weight:800;margin-bottom:.5rem;
+    }
+    .section-title span{color:var(--red);}
+    .section-sub{color:var(--dim);margin-bottom:3rem;}
+
+    /* ── FEATURE GRID ── */
+    .feature-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+      gap:1.5rem;
+    }
+    .feature-card{
+      background:var(--dark2);border:1px solid var(--border);
+      border-radius:10px;padding:1.5rem;
+      transition:all .25s;cursor:default;
+      position:relative;overflow:hidden;
+    }
+    .feature-card::before{
+      content:'';
+      position:absolute;inset:0;
+      background:linear-gradient(135deg,rgba(231,76,60,.06) 0%,transparent 60%);
+      opacity:0;transition:opacity .25s;
+    }
+    .feature-card:hover{
+      border-color:rgba(231,76,60,.5);
+      transform:translateY(-3px);
+      box-shadow:0 8px 30px rgba(231,76,60,.15);
+    }
+    .feature-card:hover::before{opacity:1;}
+    .feature-icon{font-size:2rem;margin-bottom:.8rem;}
+    .feature-card h3{font-size:1rem;font-weight:700;margin-bottom:.4rem;}
+    .feature-card p{font-size:.85rem;color:var(--dim);line-height:1.5;}
+    .feature-badge{
+      display:inline-block;margin-top:.7rem;
+      background:rgba(231,76,60,.15);border:1px solid rgba(231,76,60,.3);
+      color:var(--red);font-size:.7rem;padding:.15rem .5rem;border-radius:3px;
+      font-weight:600;letter-spacing:.5px;
+    }
+
+    /* ── NEW FEATURES HIGHLIGHT ── */
+    .new-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+      gap:1.5rem;
+    }
+    .new-card{
+      background:var(--dark2);
+      border:1px solid rgba(231,76,60,.3);
+      border-radius:10px;padding:1.5rem;
+      position:relative;overflow:hidden;
+    }
+    .new-card::after{
+      content:'NEW';
+      position:absolute;top:12px;right:12px;
+      background:var(--red);color:#fff;
+      font-size:.65rem;font-weight:800;
+      padding:.2rem .5rem;border-radius:3px;letter-spacing:1px;
+    }
+    .new-card h3{font-size:1rem;font-weight:700;margin:.6rem 0 .4rem;}
+    .new-card p{font-size:.85rem;color:var(--dim);line-height:1.5;}
+    .cmd-block{
+      background:var(--dark);border:1px solid var(--border);
+      border-radius:6px;padding:.6rem .9rem;margin-top:.8rem;
+      font-family:'Courier New',monospace;font-size:.78rem;
+      color:var(--green);overflow-x:auto;white-space:nowrap;
+    }
+
+    /* ── CLOUD SUPPORT ── */
+    .cloud-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+      gap:1rem;
+    }
+    .cloud-card{
+      background:var(--dark2);border:1px solid var(--border);
+      border-radius:8px;padding:1.2rem;text-align:center;
+      transition:all .2s;
+    }
+    .cloud-card:hover{border-color:var(--red);}
+    .cloud-card .icon{font-size:2.5rem;display:block;margin-bottom:.5rem;}
+    .cloud-card .name{font-weight:700;font-size:.9rem;}
+    .cloud-card .status{
+      font-size:.75rem;color:var(--green);margin-top:.3rem;
+    }
+
+    /* ── TERMINAL DEMO ── */
+    .terminal{
+      background:#0d0d0d;border:1px solid var(--border);
+      border-radius:10px;overflow:hidden;
+      box-shadow:0 20px 60px rgba(0,0,0,.6);
+      max-width:800px;margin:0 auto;
+    }
+    .terminal-bar{
+      background:var(--dark3);padding:.7rem 1rem;
+      display:flex;align-items:center;gap:.5rem;
+      border-bottom:1px solid var(--border);
+    }
+    .dot{width:12px;height:12px;border-radius:50%;}
+    .dot.r{background:#e74c3c;}
+    .dot.y{background:#f1c40f;}
+    .dot.g{background:#2ecc71;}
+    .terminal-title{
+      font-size:.8rem;color:var(--dim);
+      margin-left:.5rem;font-family:'Courier New',monospace;
+    }
+    .terminal-body{
+      padding:1.5rem;font-family:'Courier New',monospace;
+      font-size:.85rem;line-height:1.8;min-height:320px;
+    }
+    .t-prompt{color:var(--red);}
+    .t-cmd{color:var(--text);}
+    .t-out{color:var(--dim);}
+    .t-ok{color:var(--green);}
+    .t-warn{color:var(--orange);}
+    .t-crit{color:var(--red);}
+    .t-info{color:var(--cyan);}
+    .cursor{
+      display:inline-block;width:8px;height:14px;
+      background:var(--red);animation:blink .8s infinite;
+      vertical-align:middle;margin-left:2px;
+    }
+    @keyframes blink{0%,100%{opacity:1;}50%{opacity:0;}}
+
+    /* ── CTA ── */
+    .cta-section{
+      background:var(--dark2);border-top:1px solid var(--border);
+      border-bottom:1px solid var(--border);
+      text-align:center;padding:5rem 2rem;
+    }
+    .cta-section h2{font-size:2.5rem;font-weight:800;margin-bottom:1rem;}
+    .cta-section p{color:var(--dim);margin-bottom:2rem;font-size:1.1rem;}
+    .install-block{
+      background:var(--dark);border:1px solid var(--border);
+      border-radius:8px;padding:1rem 1.5rem;
+      font-family:'Courier New',monospace;font-size:.9rem;
+      display:inline-block;color:var(--green);
+      margin-bottom:2rem;text-align:left;
+    }
+
+    /* ── FOOTER ── */
+    footer{
+      background:var(--dark2);border-top:1px solid var(--border);
+      padding:2rem;text-align:center;color:var(--dim);font-size:.85rem;
+    }
+    footer a{color:var(--red);text-decoration:none;}
+    footer a:hover{text-decoration:underline;}
+
+    /* ── RESPONSIVE ── */
+    @media(max-width:768px){
+      .nav-links{display:none;}
+      .stats-bar{gap:2rem;}
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-brand" href="index.html">💀 SkullMap</a>
+  <div class="nav-links">
+    <a href="#features">Features</a>
+    <a href="#new">What's New</a>
+    <a href="#clouds">Clouds</a>
+    <a href="#demo">Demo</a>
+    <a href="#install">Install</a>
+  </div>
+  <a class="nav-cta" href="dashboard.html">🔴 Live Dashboard</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <pre class="skull-ascii">
+  ⠀⠀⠀⠀⢀⣀⣤⣤⣤⣤⣄⡀⠀⠀⠀⠀
+  ⠀⢀⣤⣾⣿⣾⣿⣿⣿⣿⣿⣿⣷⣄⠀⠀
+  ⢠⣾⣿⢛⣼⣿⣿⣿⣿⣿⣿⣿⣿⣿⣷⡀
+  ⣾⣯⣷⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣧
+  ⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿
+  ⣿⡿⠻⢿⣿⣿⣿⣿⣿⣿⣿⣿⡿⠻⢿⡵
+  ⢸⡇⠀⠀⠉⠛⠛⣿⣿⠛⠛⠉⠀⠀⣿⡇
+  ⢸⣿⣀⠀⢀⣠⣴⡇⠹⣦⣄⡀⠀⣠⣿⡇
+  ⠈⠻⠿⠿⣟⣿⣿⣦⣤⣼⣿⣿⠿⠿⠟⠀
+  </pre>
+  <h1>💀 <span>SkullMap</span> v2.0.0</h1>
+  <p class="hero-sub">Multi-Cloud Attack Chain Intelligence —<br>
+    See the full attack chain <strong>before the attacker does.</strong></p>
+  <div class="hero-tags">
+    <span class="tag red">GCP</span>
+    <span class="tag red">AWS</span>
+    <span class="tag red">Azure</span>
+    <span class="tag red">Oracle</span>
+    <span class="tag red">Kubernetes</span>
+    <span class="tag">AI-Powered</span>
+    <span class="tag">Zero Trust</span>
+    <span class="tag">Dark Web Monitor</span>
+    <span class="tag">Digital Twin</span>
+    <span class="tag">Red vs Blue</span>
+  </div>
+  <div class="hero-btns">
+    <a href="dashboard.html" class="btn-primary">🔴 Open Dashboard</a>
+    <a href="#demo" class="btn-secondary">▶ See Demo</a>
+    <a href="#install" class="btn-secondary">⚡ Install</a>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-bar">
+  <div class="stat">
+    <span class="stat-num" id="s1">0</span>
+    <span class="stat-lbl">Clouds Supported</span>
+  </div>
+  <div class="stat">
+    <span class="stat-num" id="s2">0</span>
+    <span class="stat-lbl">Unique Features</span>
+  </div>
+  <div class="stat">
+    <span class="stat-num" id="s3">0</span>
+    <span class="stat-lbl">CLI Commands</span>
+  </div>
+  <div class="stat">
+    <span class="stat-num" id="s4">0</span>
+    <span class="stat-lbl">Lines of Code</span>
+  </div>
+</div>
+
+<!-- CORE FEATURES -->
+<section id="features">
+  <div class="container">
+    <h2 class="section-title">⚡ Core <span>Features</span></h2>
+    <p class="section-sub">Everything you need for multi-cloud security — in one tool.</p>
+    <div class="feature-grid">
+      <div class="feature-card">
+        <div class="feature-icon">🔗</div>
+        <h3>Attack Chain Discovery</h3>
+        <p>Links individual misconfigs into complete multi-step attack paths — S3 → Lambda → RDS → full compromise.</p>
+        <span class="feature-badge">CORE ENGINE</span>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🧠</div>
+        <h3>AI Attack Narrative</h3>
+        <p>Claude/Gemini AI tells the full attacker story in plain human language — not just JSON findings.</p>
+        <span class="feature-badge">AI POWERED</span>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🎯</div>
+        <h3>Predictive AI</h3>
+        <p>Minority Report mode — predicts the attacker's NEXT steps before they happen.</p>
+        <span class="feature-badge">AI POWERED</span>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🔐</div>
+        <h3>Zero Trust Scorer</h3>
+        <p>Full NIST SP 800-207 based Zero Trust assessment — Identity, Device, Network, App, Data.</p>
+        <span class="feature-badge">COMPLIANCE</span>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">📊</div>
+        <h3>Executive Dashboard</h3>
+        <p>One-page CISO/CEO report — risk score, chain count, business impact in plain English.</p>
+        <span class="feature-badge">BUSINESS</span>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🏆</div>
+        <h3>Bug Bounty Mode</h3>
+        <p>Automatic CVSS scoring, HackerOne & Bugcrowd formatted reports — submit directly.</p>
+        <span class="feature-badge">BOUNTY</span>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">📡</div>
+        <h3>Live Threat Intel</h3>
+        <p>Real-time threat feed — known attacker IPs, CVEs, and live scan detection.</p>
+        <span class="feature-badge">MONITORING</span>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🌐</div>
+        <h3>Supply Chain Scan</h3>
+        <p>Detects secrets in packages, GitHub Actions, IaC files, and third-party dependencies.</p>
+        <span class="feature-badge">ADVANCED</span>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🧬</div>
+        <h3>Chain DNA</h3>
+        <p>SHA fingerprint for every attack chain — match against real-world breach databases.</p>
+        <span class="feature-badge">UNIQUE</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NEW FEATURES -->
+<section id="new" style="background:var(--dark2);border-top:1px solid var(--border);border-bottom:1px solid var(--border);">
+  <div class="container">
+    <h2 class="section-title">🆕 What's <span>New</span> — v2.0</h2>
+    <p class="section-sub">10 completely unique features not found in any other cloud security tool.</p>
+    <div class="new-grid">
+
+      <div class="new-card">
+        <div style="font-size:2rem;">💥</div>
+        <h3>Blast Radius Calculator</h3>
+        <p>If one resource is compromised — what's the full domino effect? Shows every connected resource at risk.</p>
+        <div class="cmd-block">skullmap blast --project my-gcp</div>
+      </div>
+
+      <div class="new-card">
+        <div style="font-size:2rem;">💰</div>
+        <h3>Breach Cost Estimator</h3>
+        <p>Translates security risks into dollars — GDPR fines, downtime, legal fees, forensics. Management language.</p>
+        <div class="cmd-block">skullmap breach-cost --project my-gcp</div>
+      </div>
+
+      <div class="new-card">
+        <div style="font-size:2rem;">🪞</div>
+        <h3>Digital Twin Simulator</h3>
+        <p>NASA-level concept — clone your infrastructure virtually, run real attacks on the twin. Real infra is untouched.</p>
+        <div class="cmd-block">skullmap twin --project my-gcp --rounds 6</div>
+      </div>
+
+      <div class="new-card">
+        <div style="font-size:2rem;">⚔️</div>
+        <h3>Red vs Blue Simulator</h3>
+        <p>Live battle — Red Team attacks your infra, Blue Team defends. See exactly where your defenses fail.</p>
+        <div class="cmd-block">skullmap simulate --project my-gcp</div>
+      </div>
+
+      <div class="new-card">
+        <div style="font-size:2rem;">🌑</div>
+        <h3>Dark Web Monitor</h3>
+        <p>Proactively check if your emails, domain, IPs are already on dark web breach databases — before attackers act.</p>
+        <div class="cmd-block">skullmap dark-web --domain myco.com</div>
+      </div>
+
+      <div class="new-card">
+        <div style="font-size:2rem;">📈</div>
+        <h3>Security Timeline</h3>
+        <p>ASCII graph of your security score over time — show progress to management month by month.</p>
+        <div class="cmd-block">skullmap timeline --project my-gcp</div>
+      </div>
+
+      <div class="new-card">
+        <div style="font-size:2rem;">💬</div>
+        <h3>Natural Language Scanner</h3>
+        <p>Ask security questions in plain English — "Am I GDPR compliant?" — tool detects intent and scans.</p>
+        <div class="cmd-block">skullmap ask --project my-gcp -q "Is my S3 safe?"</div>
+      </div>
+
+      <div class="new-card">
+        <div style="font-size:2rem;">🌍</div>
+        <h3>Geo Attack Tracker</h3>
+        <p>Real-time attacker IP geolocation map — see who is scanning you right now and auto-generate block commands.</p>
+        <div class="cmd-block">skullmap geo --project my-gcp</div>
+      </div>
+
+      <div class="new-card">
+        <div style="font-size:2rem;">📸</div>
+        <h3>Evidence Generator</h3>
+        <p>Court-ready HTML, PDF, and JSON evidence reports for every finding — ready for legal or compliance teams.</p>
+        <div class="cmd-block">skullmap evidence --project my-gcp</div>
+      </div>
+
+      <div class="new-card">
+        <div style="font-size:2rem;">🎮</div>
+        <h3>Gamification &amp; XP</h3>
+        <p>Level up your security — earn XP, unlock achievements, climb from Script Kiddie to Elite Hacker rank.</p>
+        <div class="cmd-block">skullmap profile --project my-gcp</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CLOUD SUPPORT -->
+<section id="clouds">
+  <div class="container">
+    <h2 class="section-title">☁️ Cloud <span>Coverage</span></h2>
+    <p class="section-sub">Full support for every major cloud provider — plus cross-cloud attack chains.</p>
+    <div class="cloud-grid">
+      <div class="cloud-card">
+        <span class="icon">☁️</span>
+        <div class="name">Google Cloud</div>
+        <div class="status">✅ Full Support</div>
+      </div>
+      <div class="cloud-card">
+        <span class="icon">🟡</span>
+        <div class="name">AWS</div>
+        <div class="status">✅ Full Support</div>
+      </div>
+      <div class="cloud-card">
+        <span class="icon">🔵</span>
+        <div class="name">Azure</div>
+        <div class="status">✅ Full Support</div>
+      </div>
+      <div class="cloud-card">
+        <span class="icon">🟠</span>
+        <div class="name">Oracle Cloud</div>
+        <div class="status">✅ Full Support</div>
+      </div>
+      <div class="cloud-card">
+        <span class="icon">⚙️</span>
+        <div class="name">Kubernetes</div>
+        <div class="status">✅ Full Support</div>
+      </div>
+      <div class="cloud-card">
+        <span class="icon">🔴</span>
+        <div class="name">Cross-Cloud</div>
+        <div class="status">✅ Full Support</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TERMINAL DEMO -->
+<section id="demo" style="background:var(--dark2);border-top:1px solid var(--border);">
+  <div class="container">
+    <h2 class="section-title" style="text-align:center;">▶ Live <span>Demo</span></h2>
+    <p class="section-sub" style="text-align:center;">SkullMap in action — full scan with AI and new features.</p>
+    <div class="terminal">
+      <div class="terminal-bar">
+        <div class="dot r"></div>
+        <div class="dot y"></div>
+        <div class="dot g"></div>
+        <span class="terminal-title">SkullMap v2.0.0 — Terminal</span>
+      </div>
+      <div class="terminal-body" id="terminal-body">
+        <div><span class="t-prompt">$ </span><span class="t-cmd">python -m cli.main scan --project my-gcp-project --ai --blast-radius --breach-cost --twin --simulate</span></div>
+        <br>
+        <div class="t-crit">💀 SKULLMAP v2.0.0  |  Multi-Cloud Attack Chain Intelligence</div>
+        <div class="t-out">   GCP  .  AWS  .  Azure  .  Oracle  .  K8s  .  Cross-Cloud</div>
+        <br>
+        <div class="t-info">💀 Starting SkullMap GCP scan on: my-gcp-project</div>
+        <br>
+        <div class="t-out">   Scanning Cloud Storage...     <span class="t-crit">3 issues found</span></div>
+        <div class="t-out">   Scanning IAM Roles...         <span class="t-crit">2 issues found</span></div>
+        <div class="t-out">   Scanning Cloud Functions...   <span class="t-warn">1 issue found</span></div>
+        <div class="t-out">   Scanning Compute instances... <span class="t-ok">Clean ✓</span></div>
+        <br>
+        <div class="t-ok">⛓  Attack Chain 001 — CRITICAL</div>
+        <div class="t-out">   gs://prod-backup [PUBLIC] → sa@project.iam [OWNER] → Cloud SQL [EXPOSED]</div>
+        <br>
+        <div class="t-crit">💥 Blast Radius: CATASTROPHIC (87%)</div>
+        <div class="t-out">   → 3 Lambda functions exposed</div>
+        <div class="t-out">   → 2 RDS databases accessible</div>
+        <div class="t-out">   → 47 IAM roles affected</div>
+        <br>
+        <div class="t-warn">💰 Breach Cost Estimate: $6,240,000</div>
+        <div class="t-out">   GDPR Fine: $1.2M  |  Downtime: $2.4M  |  Legal: $580K</div>
+        <br>
+        <div class="t-info">🪞 Digital Twin ready — simulating attacks...</div>
+        <div class="t-crit">   ❌ IAM Escalation — VULNERABLE (3.7s)</div>
+        <div class="t-ok">   ✅ Network Brute Force — BLOCKED (1.2s)</div>
+        <br>
+        <div class="t-ok">✓ Report saved: reports/skullmap_my-gcp_20260820.json</div>
+        <div><span class="t-prompt">$ </span><span class="cursor"></span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INSTALL -->
+<section id="install" class="cta-section">
+  <div class="container">
+    <h2>⚡ Get <span style="color:var(--red)">Started</span></h2>
+    <p>Install SkullMap in seconds and start hunting attack chains.</p>
+    <div class="install-block">
+      <div>$ git clone https://github.com/Talha-Imran-cloud/skullmap</div>
+      <div>$ cd skullmap &amp;&amp; pip install -r requirements.txt</div>
+      <div>$ cp .env.example .env &nbsp;&nbsp;# add your credentials</div>
+      <div>$ python -m cli.main scan --project YOUR-PROJECT-ID</div>
+    </div>
+    <br>
+    <div class="hero-btns" style="justify-content:center;">
+      <a href="dashboard.html" class="btn-primary">🔴 Open Dashboard</a>
+      <a href="https://github.com/Talha-Imran-cloud/skullmap" class="btn-secondary">🐙 GitHub</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>
+    💀 <strong>SkullMap v2.0.0</strong> — Built with ❤️ by
+    <a href="https://www.linkedin.com/in/talha-imran-583a44420">Talha Imran</a>
+    &nbsp;|&nbsp;
+    <a href="https://github.com/Talha-Imran-cloud/skullmap">GitHub</a>
+    &nbsp;|&nbsp;
+    <a href="https://cloudsentrix.netlify.app">cloudsentrix.netlify.app</a>
+  </p>
+  <p style="margin-top:.5rem;font-size:.75rem;">MIT License — Free to use, modify, and distribute.</p>
+</footer>
+
+<script>
+// Counter animation
+function animateCounter(el, target, suffix=''){
+  let current = 0;
+  const step  = Math.ceil(target / 40);
+  const timer = setInterval(()=>{
+    current = Math.min(current + step, target);
+    el.textContent = current.toLocaleString() + suffix;
+    if(current >= target) clearInterval(timer);
+  }, 40);
+}
+window.addEventListener('DOMContentLoaded', ()=>{
+  setTimeout(()=>{
+    animateCounter(document.getElementById('s1'), 6);
+    animateCounter(document.getElementById('s2'), 35);
+    animateCounter(document.getElementById('s3'), 20);
+    animateCounter(document.getElementById('s4'), 9600, '+');
+  }, 400);
+});
+</script>
+</body>
+</html>

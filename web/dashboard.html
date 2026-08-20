@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>💀 SkullMap — Live Security Dashboard</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg'><text y='32' font-size='32'>💀</text></svg>"/>
+  <style>
+    :root{
+      --red:#e74c3c; --red2:#c0392b;
+      --dark:#0a0a0a; --dark2:#111; --dark3:#1a1a1a; --dark4:#222;
+      --border:#2a2a2a; --text:#eee; --dim:#888;
+      --green:#2ecc71; --orange:#e67e22; --yellow:#f1c40f; --cyan:#1abc9c;
+      --blue:#3498db;
+    }
+    *{margin:0;padding:0;box-sizing:border-box;}
+    body{
+      background:var(--dark);color:var(--text);
+      font-family:'Segoe UI',system-ui,sans-serif;
+      display:grid;
+      grid-template-rows:60px 1fr;
+      grid-template-columns:220px 1fr;
+      min-height:100vh;
+    }
+
+    /* ── TOPBAR ── */
+    .topbar{
+      grid-column:1/-1;
+      background:var(--dark2);border-bottom:1px solid var(--border);
+      display:flex;align-items:center;justify-content:space-between;
+      padding:0 1.5rem;z-index:10;
+    }
+    .topbar-brand{
+      display:flex;align-items:center;gap:.6rem;
+      font-weight:800;font-size:1.1rem;color:var(--red);
+      letter-spacing:1px;
+    }
+    .topbar-right{display:flex;align-items:center;gap:1.5rem;}
+    .live-badge{
+      display:flex;align-items:center;gap:.4rem;
+      font-size:.8rem;color:var(--green);
+    }
+    .live-dot{
+      width:8px;height:8px;border-radius:50%;
+      background:var(--green);
+      box-shadow:0 0 6px var(--green);
+      animation:pulse 1.5s infinite;
+    }
+    @keyframes pulse{0%,100%{opacity:1;}50%{opacity:.4;}}
+    .topbar-time{font-size:.8rem;color:var(--dim);font-family:'Courier New',monospace;}
+    .topbar-link{
+      color:var(--dim);text-decoration:none;font-size:.85rem;
+      transition:color .2s;
+    }
+    .topbar-link:hover{color:var(--red);}
+
+    /* ── SIDEBAR ── */
+    .sidebar{
+      background:var(--dark2);border-right:1px solid var(--border);
+      padding:1.5rem 0;overflow-y:auto;
+    }
+    .sidebar-section{
+      padding:.3rem 1.2rem;margin-top:1rem;
+      font-size:.7rem;color:var(--dim);
+      letter-spacing:1.5px;font-weight:600;
+    }
+    .nav-item{
+      display:flex;align-items:center;gap:.7rem;
+      padding:.6rem 1.2rem;cursor:pointer;
+      transition:all .2s;font-size:.88rem;color:var(--dim);
+      border-left:3px solid transparent;
+    }
+    .nav-item:hover{background:var(--dark3);color:var(--text);}
+    .nav-item.active{
+      background:rgba(231,76,60,.1);
+      color:var(--red);border-left-color:var(--red);
+    }
+    .nav-item .icon{font-size:1rem;width:20px;text-align:center;}
+    .nav-badge{
+      margin-left:auto;background:var(--red);
+      color:#fff;font-size:.65rem;font-weight:700;
+      padding:.1rem .4rem;border-radius:10px;
+    }
+
+    /* ── MAIN ── */
+    .main{
+      overflow-y:auto;padding:1.5rem;
+      display:flex;flex-direction:column;gap:1.5rem;
+    }
+
+    /* ── PAGE HEADER ── */
+    .page-header{
+      display:flex;align-items:center;justify-content:space-between;
+      flex-wrap:wrap;gap:1rem;
+    }
+    .page-header h1{font-size:1.4rem;font-weight:800;}
+    .page-header h1 span{color:var(--red);}
+    .header-actions{display:flex;gap:.7rem;}
+    .btn{
+      padding:.4rem 1rem;border-radius:5px;
+      font-size:.82rem;font-weight:600;cursor:pointer;
+      border:1px solid var(--border);background:var(--dark3);
+      color:var(--text);transition:all .2s;
+    }
+    .btn:hover{border-color:var(--red);color:var(--red);}
+    .btn-red{background:var(--red);border-color:var(--red);color:#fff;}
+    .btn-red:hover{background:var(--red2);color:#fff;}
+
+    /* ── SCORE CARDS ── */
+    .score-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
+      gap:1rem;
+    }
+    .score-card{
+      background:var(--dark2);border:1px solid var(--border);
+      border-radius:10px;padding:1.2rem;
+      position:relative;overflow:hidden;
+    }
+    .score-card::before{
+      content:'';position:absolute;
+      top:0;left:0;right:0;height:3px;
+    }
+    .score-card.red::before{background:var(--red);}
+    .score-card.orange::before{background:var(--orange);}
+    .score-card.yellow::before{background:var(--yellow);}
+    .score-card.green::before{background:var(--green);}
+    .score-card.cyan::before{background:var(--cyan);}
+    .score-label{font-size:.78rem;color:var(--dim);margin-bottom:.4rem;}
+    .score-value{
+      font-size:2rem;font-weight:800;
+      font-family:'Courier New',monospace;
+    }
+    .score-card.red .score-value{color:var(--red);}
+    .score-card.orange .score-value{color:var(--orange);}
+    .score-card.yellow .score-value{color:var(--yellow);}
+    .score-card.green .score-value{color:var(--green);}
+    .score-card.cyan .score-value{color:var(--cyan);}
+    .score-sub{font-size:.75rem;color:var(--dim);margin-top:.2rem;}
+
+    /* ── PANELS ── */
+    .panel-grid{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:1.5rem;
+    }
+    .panel{
+      background:var(--dark2);border:1px solid var(--border);
+      border-radius:10px;overflow:hidden;
+    }
+    .panel.full{grid-column:1/-1;}
+    .panel-head{
+      padding:.9rem 1.2rem;border-bottom:1px solid var(--border);
+      display:flex;align-items:center;justify-content:space-between;
+    }
+    .panel-head h3{font-size:.92rem;font-weight:700;}
+    .panel-body{padding:1rem 1.2rem;}
+
+    /* ── FINDINGS TABLE ── */
+    .findings-table{width:100%;border-collapse:collapse;}
+    .findings-table th{
+      font-size:.72rem;color:var(--dim);text-align:left;
+      padding:.5rem .8rem;border-bottom:1px solid var(--border);
+      font-weight:600;letter-spacing:.5px;
+    }
+    .findings-table td{
+      font-size:.82rem;padding:.55rem .8rem;
+      border-bottom:1px solid rgba(255,255,255,.04);
+      vertical-align:middle;
+    }
+    .findings-table tr:hover td{background:rgba(255,255,255,.03);}
+    .sev-badge{
+      display:inline-block;padding:.15rem .55rem;
+      border-radius:4px;font-size:.7rem;font-weight:700;
+      letter-spacing:.3px;
+    }
+    .sev-critical{background:rgba(231,76,60,.2);color:var(--red);}
+    .sev-high{background:rgba(230,126,34,.2);color:var(--orange);}
+    .sev-medium{background:rgba(241,196,15,.2);color:var(--yellow);}
+    .sev-low{background:rgba(46,204,113,.2);color:var(--green);}
+
+    /* ── CHAIN ITEMS ── */
+    .chain-item{
+      background:var(--dark3);border:1px solid var(--border);
+      border-radius:8px;padding:.9rem;margin-bottom:.8rem;
+    }
+    .chain-item:last-child{margin-bottom:0;}
+    .chain-header{
+      display:flex;align-items:center;justify-content:space-between;
+      margin-bottom:.5rem;
+    }
+    .chain-id{font-size:.8rem;color:var(--dim);font-family:'Courier New',monospace;}
+    .chain-path{
+      font-size:.82rem;color:var(--text);
+      font-family:'Courier New',monospace;line-height:1.6;
+    }
+    .chain-arrow{color:var(--red);margin:0 .3rem;}
+
+    /* ── RISK BAR ── */
+    .risk-bar-wrap{margin-bottom:1rem;}
+    .risk-bar-label{
+      display:flex;justify-content:space-between;
+      font-size:.8rem;color:var(--dim);margin-bottom:.3rem;
+    }
+    .risk-bar-track{
+      background:var(--dark3);border-radius:4px;height:8px;overflow:hidden;
+    }
+    .risk-bar-fill{height:100%;border-radius:4px;transition:width 1s ease;}
+
+    /* ── HEATMAP ── */
+    .heatmap-row{
+      display:flex;align-items:center;gap:.8rem;
+      padding:.45rem 0;border-bottom:1px solid rgba(255,255,255,.04);
+    }
+    .heatmap-row:last-child{border:none;}
+    .heatmap-label{font-size:.82rem;width:160px;flex-shrink:0;}
+    .heatmap-bar-wrap{flex:1;background:var(--dark3);border-radius:3px;height:6px;}
+    .heatmap-bar{height:100%;border-radius:3px;}
+    .heatmap-pct{font-size:.78rem;font-family:'Courier New',monospace;width:40px;text-align:right;}
+
+    /* ── GEO TABLE ── */
+    .geo-row{
+      display:flex;align-items:center;gap:.8rem;
+      padding:.5rem 0;border-bottom:1px solid rgba(255,255,255,.04);
+    }
+    .geo-row:last-child{border:none;}
+    .geo-flag{font-size:1.1rem;}
+    .geo-info{flex:1;}
+    .geo-ip{font-size:.8rem;font-family:'Courier New',monospace;color:var(--text);}
+    .geo-loc{font-size:.75rem;color:var(--dim);}
+    .geo-action{font-size:.75rem;color:var(--yellow);}
+
+    /* ── BREACH COST ── */
+    .cost-row{
+      display:flex;justify-content:space-between;align-items:center;
+      padding:.5rem 0;border-bottom:1px solid rgba(255,255,255,.04);
+      font-size:.85rem;
+    }
+    .cost-row:last-child{border:none;font-weight:700;font-size:.95rem;}
+    .cost-val{font-family:'Courier New',monospace;color:var(--red);}
+
+    /* ── TIMELINE GRAPH ── */
+    .timeline-graph{
+      font-family:'Courier New',monospace;font-size:.8rem;
+      line-height:1.8;padding:.5rem 0;
+    }
+    .tl-row{display:flex;gap:.8rem;align-items:center;}
+    .tl-label{color:var(--dim);width:40px;text-align:right;}
+    .tl-bar{color:var(--red);}
+    .tl-score{color:var(--text);margin-left:.4rem;}
+
+    /* ── GAMIFICATION ── */
+    .xp-bar-wrap{
+      background:var(--dark3);border-radius:6px;height:12px;
+      overflow:hidden;margin:1rem 0;
+    }
+    .xp-bar{
+      height:100%;background:linear-gradient(90deg,var(--red),var(--orange));
+      border-radius:6px;transition:width 1s ease;
+    }
+    .achievements{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.8rem;}
+    .ach{
+      background:var(--dark3);border:1px solid var(--border);
+      border-radius:6px;padding:.4rem .7rem;font-size:.78rem;
+    }
+    .ach.unlocked{border-color:rgba(231,76,60,.4);color:var(--text);}
+    .ach.locked{color:var(--dim);}
+
+    /* ── ALERTS FEED ── */
+    .alert-item{
+      display:flex;gap:.8rem;align-items:flex-start;
+      padding:.6rem 0;border-bottom:1px solid rgba(255,255,255,.04);
+    }
+    .alert-item:last-child{border:none;}
+    .alert-dot{
+      width:8px;height:8px;border-radius:50%;flex-shrink:0;margin-top:4px;
+    }
+    .alert-dot.red{background:var(--red);box-shadow:0 0 4px var(--red);}
+    .alert-dot.orange{background:var(--orange);}
+    .alert-dot.yellow{background:var(--yellow);}
+    .alert-dot.green{background:var(--green);}
+    .alert-text{font-size:.82rem;line-height:1.4;}
+    .alert-time{font-size:.72rem;color:var(--dim);margin-top:.2rem;}
+
+    /* ── RESPONSIVE ── */
+    @media(max-width:900px){
+      body{grid-template-columns:1fr;}
+      .sidebar{display:none;}
+      .panel-grid{grid-template-columns:1fr;}
+    }
+  </style>
+</head>
+<body>
+
+<!-- TOPBAR -->
+<div class="topbar">
+  <div class="topbar-brand">💀 SkullMap <span style="font-size:.75rem;color:var(--dim);font-weight:400;margin-left:.3rem;">v2.0.0</span></div>
+  <div class="topbar-right">
+    <div class="live-badge"><div class="live-dot"></div> LIVE</div>
+    <div class="topbar-time" id="clock">--:--:--</div>
+    <a class="topbar-link" href="index.html">← Landing</a>
+  </div>
+</div>
+
+<!-- SIDEBAR -->
+<nav class="sidebar">
+  <div class="sidebar-section">SCAN</div>
+  <div class="nav-item active"><span class="icon">💀</span> Overview <span class="nav-badge">3</span></div>
+  <div class="nav-item"><span class="icon">⛓</span> Attack Chains</div>
+  <div class="nav-item"><span class="icon">🔍</span> Findings</div>
+
+  <div class="sidebar-section">INTELLIGENCE</div>
+  <div class="nav-item"><span class="icon">💥</span> Blast Radius</div>
+  <div class="nav-item"><span class="icon">💰</span> Breach Cost</div>
+  <div class="nav-item"><span class="icon">🔥</span> Heatmap</div>
+  <div class="nav-item"><span class="icon">📈</span> Timeline</div>
+  <div class="nav-item"><span class="icon">🌑</span> Dark Web</div>
+  <div class="nav-item"><span class="icon">🌍</span> Geo Tracker</div>
+
+  <div class="sidebar-section">SIMULATION</div>
+  <div class="nav-item"><span class="icon">🪞</span> Digital Twin</div>
+  <div class="nav-item"><span class="icon">⚔️</span> Red vs Blue</div>
+
+  <div class="sidebar-section">ALERTS</div>
+  <div class="nav-item"><span class="icon">📡</span> Threat Intel <span class="nav-badge">5</span></div>
+  <div class="nav-item"><span class="icon">🔔</span> Alerts Feed</div>
+
+  <div class="sidebar-section">TOOLS</div>
+  <div class="nav-item"><span class="icon">🎮</span> XP / Profile</div>
+  <div class="nav-item"><span class="icon">📸</span> Evidence</div>
+  <div class="nav-item"><span class="icon">⚙️</span> Settings</div>
+</nav>
+
+<!-- MAIN CONTENT -->
+<main class="main">
+
+  <!-- Page Header -->
+  <div class="page-header">
+    <h1>Security <span>Overview</span>
+      <span style="font-size:.85rem;color:var(--dim);font-weight:400;margin-left:.8rem;">my-gcp-project</span>
+    </h1>
+    <div class="header-actions">
+      <button class="btn">📤 Export</button>
+      <button class="btn">📧 Email Report</button>
+      <button class="btn btn-red" onclick="alert('Scanning...')">🔴 New Scan</button>
+    </div>
+  </div>
+
+  <!-- Score Cards -->
+  <div class="score-grid">
+    <div class="score-card red">
+      <div class="score-label">RISK SCORE</div>
+      <div class="score-value" id="riskScore">0</div>
+      <div class="score-sub">/ 100 — CRITICAL</div>
+    </div>
+    <div class="score-card red">
+      <div class="score-label">CRITICAL FINDINGS</div>
+      <div class="score-value" id="critCount">0</div>
+      <div class="score-sub">Immediate action required</div>
+    </div>
+    <div class="score-card orange">
+      <div class="score-label">HIGH FINDINGS</div>
+      <div class="score-value" id="highCount">0</div>
+      <div class="score-sub">Fix within 72h</div>
+    </div>
+    <div class="score-card yellow">
+      <div class="score-label">ATTACK CHAINS</div>
+      <div class="score-value" id="chainCount">0</div>
+      <div class="score-sub">Multi-step attack paths</div>
+    </div>
+    <div class="score-card red">
+      <div class="score-label">BREACH COST EST.</div>
+      <div class="score-value" id="breachCost">$0</div>
+      <div class="score-sub">If breached today</div>
+    </div>
+    <div class="score-card cyan">
+      <div class="score-label">ZERO TRUST SCORE</div>
+      <div class="score-value" id="ztScore">0</div>
+      <div class="score-sub">/ 50 — CRITICAL</div>
+    </div>
+  </div>
+
+  <!-- Row 1: Chains + Findings -->
+  <div class="panel-grid">
+
+    <!-- Attack Chains -->
+    <div class="panel">
+      <div class="panel-head">
+        <h3>⛓ Active Attack Chains</h3>
+        <span style="font-size:.75rem;color:var(--dim);">3 chains detected</span>
+      </div>
+      <div class="panel-body">
+        <div class="chain-item">
+          <div class="chain-header">
+            <span class="chain-id">CHAIN-001</span>
+            <span class="sev-badge sev-critical">CRITICAL</span>
+          </div>
+          <div class="chain-path">
+            <span style="color:var(--red)">gs://prod-backup</span>
+            <span class="chain-arrow">→</span>
+            <span style="color:var(--orange)">sa@project.iam</span>
+            <span class="chain-arrow">→</span>
+            <span style="color:var(--yellow)">Cloud SQL</span>
+            <span class="chain-arrow">→</span>
+            <span style="color:var(--text)">Full Access</span>
+          </div>
+        </div>
+        <div class="chain-item">
+          <div class="chain-header">
+            <span class="chain-id">CHAIN-002</span>
+            <span class="sev-badge sev-high">HIGH</span>
+          </div>
+          <div class="chain-path">
+            <span style="color:var(--orange)">Lambda:process</span>
+            <span class="chain-arrow">→</span>
+            <span style="color:var(--yellow)">env vars exposed</span>
+            <span class="chain-arrow">→</span>
+            <span style="color:var(--text)">DB credentials</span>
+          </div>
+        </div>
+        <div class="chain-item">
+          <div class="chain-header">
+            <span class="chain-id">CHAIN-003</span>
+            <span class="sev-badge sev-medium">MEDIUM</span>
+          </div>
+          <div class="chain-path">
+            <span style="color:var(--yellow)">VPC:firewall</span>
+            <span class="chain-arrow">→</span>
+            <span style="color:var(--text)">SSH 0.0.0.0/0</span>
+            <span class="chain-arrow">→</span>
+            <span style="color:var(--text)">Compute pivot</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Recent Findings -->
+    <div class="panel">
+      <div class="panel-head">
+        <h3>🔍 Recent Findings</h3>
+        <span style="font-size:.75rem;color:var(--dim);">Last scan: 2 min ago</span>
+      </div>
+      <div class="panel-body" style="padding:0;">
+        <table class="findings-table">
+          <thead>
+            <tr>
+              <th>Resource</th>
+              <th>Issue</th>
+              <th>Severity</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>gs://prod-backup</td><td>Public read access</td><td><span class="sev-badge sev-critical">CRITICAL</span></td></tr>
+            <tr><td>admin@project.iam</td><td>MFA disabled</td><td><span class="sev-badge sev-critical">CRITICAL</span></td></tr>
+            <tr><td>sa@project.iam</td><td>Owner role assigned</td><td><span class="sev-badge sev-critical">CRITICAL</span></td></tr>
+            <tr><td>Cloud Function</td><td>Unauthenticated invoke</td><td><span class="sev-badge sev-high">HIGH</span></td></tr>
+            <tr><td>Cloud SQL</td><td>TLS not enforced</td><td><span class="sev-badge sev-high">HIGH</span></td></tr>
+            <tr><td>VPC default</td><td>SSH open to internet</td><td><span class="sev-badge sev-high">HIGH</span></td></tr>
+            <tr><td>gs://backup-2024</td><td>No versioning</td><td><span class="sev-badge sev-medium">MEDIUM</span></td></tr>
+            <tr><td>Audit Logs</td><td>DATA_READ disabled</td><td><span class="sev-badge sev-medium">MEDIUM</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- Row 2: Heatmap + Breach Cost -->
+  <div class="panel-grid">
+
+    <!-- Attack Heatmap -->
+    <div class="panel">
+      <div class="panel-head">
+        <h3>🔥 Attack Probability Heatmap</h3>
+        <span style="font-size:.75rem;color:var(--dim);">Which resource first?</span>
+      </div>
+      <div class="panel-body">
+        <div class="heatmap-row">
+          <div class="heatmap-label">Storage Buckets</div>
+          <div class="heatmap-bar-wrap"><div class="heatmap-bar" style="width:87%;background:var(--red);"></div></div>
+          <div class="heatmap-pct" style="color:var(--red);">87%</div>
+        </div>
+        <div class="heatmap-row">
+          <div class="heatmap-label">IAM Roles</div>
+          <div class="heatmap-bar-wrap"><div class="heatmap-bar" style="width:79%;background:var(--red);"></div></div>
+          <div class="heatmap-pct" style="color:var(--red);">79%</div>
+        </div>
+        <div class="heatmap-row">
+          <div class="heatmap-label">SQL Databases</div>
+          <div class="heatmap-bar-wrap"><div class="heatmap-bar" style="width:65%;background:var(--orange);"></div></div>
+          <div class="heatmap-pct" style="color:var(--orange);">65%</div>
+        </div>
+        <div class="heatmap-row">
+          <div class="heatmap-label">Cloud Functions</div>
+          <div class="heatmap-bar-wrap"><div class="heatmap-bar" style="width:55%;background:var(--orange);"></div></div>
+          <div class="heatmap-pct" style="color:var(--orange);">55%</div>
+        </div>
+        <div class="heatmap-row">
+          <div class="heatmap-label">Kubernetes</div>
+          <div class="heatmap-bar-wrap"><div class="heatmap-bar" style="width:43%;background:var(--yellow);"></div></div>
+          <div class="heatmap-pct" style="color:var(--yellow);">43%</div>
+        </div>
+        <div class="heatmap-row">
+          <div class="heatmap-label">API Gateway</div>
+          <div class="heatmap-bar-wrap"><div class="heatmap-bar" style="width:38%;background:var(--yellow);"></div></div>
+          <div class="heatmap-pct" style="color:var(--yellow);">38%</div>
+        </div>
+        <div class="heatmap-row">
+          <div class="heatmap-label">VPC / Firewall</div>
+          <div class="heatmap-bar-wrap"><div class="heatmap-bar" style="width:29%;background:var(--green);"></div></div>
+          <div class="heatmap-pct" style="color:var(--green);">29%</div>
+        </div>
+        <div class="heatmap-row">
+          <div class="heatmap-label">Logging / Monitor</div>
+          <div class="heatmap-bar-wrap"><div class="heatmap-bar" style="width:18%;background:var(--green);"></div></div>
+          <div class="heatmap-pct" style="color:var(--green);">18%</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Breach Cost -->
+    <div class="panel">
+      <div class="panel-head">
+        <h3>💰 Breach Cost Estimate</h3>
+        <span style="font-size:.75rem;color:var(--dim);">If breached today</span>
+      </div>
+      <div class="panel-body">
+        <div style="text-align:center;padding:1rem 0 1.5rem;">
+          <div style="font-size:.85rem;color:var(--dim);">Total Estimated Cost</div>
+          <div style="font-size:2.5rem;font-weight:800;color:var(--red);font-family:'Courier New',monospace;">$6,242,000</div>
+          <div style="font-size:.8rem;color:var(--dim);">CRITICAL financial risk</div>
+        </div>
+        <div class="cost-row"><span>Data Breach Liability</span><span class="cost-val">$2,700,000</span></div>
+        <div class="cost-row"><span>Downtime (24h × $100K)</span><span class="cost-val">$2,400,000</span></div>
+        <div class="cost-row"><span>GDPR Fine</span><span class="cost-val">$680,000</span></div>
+        <div class="cost-row"><span>Legal Fees</span><span class="cost-val">$280,000</span></div>
+        <div class="cost-row"><span>Forensics + PR</span><span class="cost-val">$182,000</span></div>
+        <div class="cost-row" style="margin-top:.5rem;padding-top:.8rem;border-top:1px solid var(--border);">
+          <span>Fix Now (est.)</span>
+          <span style="color:var(--green);font-family:'Courier New',monospace;font-weight:700;">~$125,000</span>
+        </div>
+        <div style="margin-top:1rem;background:rgba(46,204,113,.1);border:1px solid rgba(46,204,113,.3);border-radius:6px;padding:.7rem;font-size:.8rem;color:var(--green);text-align:center;">
+          💡 Fixing now is <strong>50× cheaper</strong> than getting breached
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Row 3: Security Timeline + Geo Tracker -->
+  <div class="panel-grid">
+
+    <!-- Security Timeline -->
+    <div class="panel">
+      <div class="panel-head">
+        <h3>📈 Security Posture Timeline</h3>
+        <span style="font-size:.75rem;color:var(--green);">+36 pts this quarter</span>
+      </div>
+      <div class="panel-body">
+        <div class="timeline-graph">
+          <div class="tl-row"><span class="tl-label">Jan</span><span class="tl-bar" style="color:var(--red);">████████░░░░░░░░░░░░░░░░</span><span class="tl-score" style="color:var(--red);">38</span></div>
+          <div class="tl-row"><span class="tl-label">Feb</span><span class="tl-bar" style="color:var(--red);">████████░░░░░░░░░░░░░░░░</span><span class="tl-score" style="color:var(--red);">42</span></div>
+          <div class="tl-row"><span class="tl-label">Mar</span><span class="tl-bar" style="color:var(--orange);">█████████░░░░░░░░░░░░░░░</span><span class="tl-score" style="color:var(--orange);">45</span></div>
+          <div class="tl-row"><span class="tl-label">Apr</span><span class="tl-bar" style="color:var(--orange);">██████████░░░░░░░░░░░░░░</span><span class="tl-score" style="color:var(--orange);">51</span></div>
+          <div class="tl-row"><span class="tl-label">May</span><span class="tl-bar" style="color:var(--yellow);">███████████░░░░░░░░░░░░░</span><span class="tl-score" style="color:var(--yellow);">55</span></div>
+          <div class="tl-row"><span class="tl-label">Jun</span><span class="tl-bar" style="color:var(--yellow);">████████████░░░░░░░░░░░░</span><span class="tl-score" style="color:var(--yellow);">60</span></div>
+          <div class="tl-row"><span class="tl-label">Jul</span><span class="tl-bar" style="color:var(--green);">█████████████░░░░░░░░░░░</span><span class="tl-score" style="color:var(--green);">68</span></div>
+          <div class="tl-row"><span class="tl-label">Aug</span><span class="tl-bar" style="color:var(--green);">██████████████░░░░░░░░░░</span><span class="tl-score" style="color:var(--green);">74 ◀ NOW</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Geo Tracker -->
+    <div class="panel">
+      <div class="panel-head">
+        <h3>🌍 Geo Attack Tracker</h3>
+        <span style="font-size:.75rem;color:var(--red);">4 active threats</span>
+      </div>
+      <div class="panel-body">
+        <div class="geo-row">
+          <div class="geo-flag">🇷🇺</div>
+          <div class="geo-info">
+            <div class="geo-ip">193.32.127.232</div>
+            <div class="geo-loc">Moscow, Russia — Unknown APT</div>
+            <div class="geo-action">IAM Brute-force — 2 min ago</div>
+          </div>
+          <span class="sev-badge sev-critical">CRITICAL</span>
+        </div>
+        <div class="geo-row">
+          <div class="geo-flag">🇩🇪</div>
+          <div class="geo-info">
+            <div class="geo-ip">185.220.101.45</div>
+            <div class="geo-loc">Frankfurt, Germany — Tor Exit</div>
+            <div class="geo-action">Storage Enum — 8 min ago</div>
+          </div>
+          <span class="sev-badge sev-critical">CRITICAL</span>
+        </div>
+        <div class="geo-row">
+          <div class="geo-flag">🇳🇱</div>
+          <div class="geo-info">
+            <div class="geo-ip">89.248.167.131</div>
+            <div class="geo-loc">Haarlem, Netherlands — APT</div>
+            <div class="geo-action">Port Scan — 15 min ago</div>
+          </div>
+          <span class="sev-badge sev-high">HIGH</span>
+        </div>
+        <div class="geo-row">
+          <div class="geo-flag">🇺🇸</div>
+          <div class="geo-info">
+            <div class="geo-ip">45.33.32.156</div>
+            <div class="geo-loc">Fremont, USA — Shodan</div>
+            <div class="geo-action">API Probe — 31 min ago</div>
+          </div>
+          <span class="sev-badge sev-medium">MEDIUM</span>
+        </div>
+        <div style="margin-top:1rem;background:var(--dark3);border-radius:6px;padding:.7rem;font-size:.78rem;font-family:'Courier New',monospace;color:var(--green);">
+          $ gcloud compute firewall-rules create block-attackers --action=DENY --source-ranges=193.32.127.232,185.220.101.45
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Row 4: Alerts Feed + XP Profile -->
+  <div class="panel-grid">
+
+    <!-- Alerts Feed -->
+    <div class="panel">
+      <div class="panel-head">
+        <h3>🔔 Live Alerts Feed</h3>
+        <span style="font-size:.75rem;color:var(--dim);">Real-time</span>
+      </div>
+      <div class="panel-body">
+        <div class="alert-item">
+          <div class="alert-dot red"></div>
+          <div>
+            <div class="alert-text"><strong style="color:var(--red)">CRITICAL</strong> — Public S3 bucket detected: gs://prod-backup. Immediate action required.</div>
+            <div class="alert-time">2 minutes ago • Telegram ✓ Slack ✓</div>
+          </div>
+        </div>
+        <div class="alert-item">
+          <div class="alert-dot red"></div>
+          <div>
+            <div class="alert-text"><strong style="color:var(--red)">CRITICAL</strong> — Russian APT IP 193.32.127.232 actively scanning your IAM endpoints.</div>
+            <div class="alert-time">4 minutes ago • WhatsApp ✓</div>
+          </div>
+        </div>
+        <div class="alert-item">
+          <div class="alert-dot orange"></div>
+          <div>
+            <div class="alert-text"><strong style="color:var(--orange)">HIGH</strong> — Cloud Function process-data allows unauthenticated invocation.</div>
+            <div class="alert-time">18 minutes ago • Teams ✓</div>
+          </div>
+        </div>
+        <div class="alert-item">
+          <div class="alert-dot orange"></div>
+          <div>
+            <div class="alert-text"><strong style="color:var(--orange)">HIGH</strong> — Dark web alert: admin@mycompany.com found in 3 breach databases.</div>
+            <div class="alert-time">1 hour ago • Email ✓</div>
+          </div>
+        </div>
+        <div class="alert-item">
+          <div class="alert-dot yellow"></div>
+          <div>
+            <div class="alert-text"><strong style="color:var(--yellow)">MEDIUM</strong> — VPC flow logs disabled on subnet us-central1-a.</div>
+            <div class="alert-time">2 hours ago</div>
+          </div>
+        </div>
+        <div class="alert-item">
+          <div class="alert-dot green"></div>
+          <div>
+            <div class="alert-text"><strong style="color:var(--green)">RESOLVED</strong> — gs://old-backup bucket access fixed. XP +200 earned!</div>
+            <div class="alert-time">3 hours ago</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- XP Profile -->
+    <div class="panel">
+      <div class="panel-head">
+        <h3>🎮 Security XP Profile</h3>
+        <span style="font-size:.75rem;color:var(--dim);">Gamification</span>
+      </div>
+      <div class="panel-body">
+        <div style="display:flex;align-items:center;gap:1rem;margin-bottom:1rem;">
+          <div style="font-size:2.5rem;">⚔️</div>
+          <div>
+            <div style="font-weight:700;font-size:1rem;">Penetration Tester</div>
+            <div style="font-size:.8rem;color:var(--dim);">Current Rank</div>
+          </div>
+          <div style="margin-left:auto;text-align:right;">
+            <div style="font-size:1.5rem;font-weight:800;color:var(--red);font-family:'Courier New',monospace;">3,450</div>
+            <div style="font-size:.75rem;color:var(--dim);">Total XP</div>
+          </div>
+        </div>
+        <div style="font-size:.78rem;color:var(--dim);display:flex;justify-content:space-between;margin-bottom:.3rem;">
+          <span>⚔️ Penetration Tester</span>
+          <span>3,450 / 6,000 XP → 🧠 Red Team Lead</span>
+        </div>
+        <div class="xp-bar-wrap">
+          <div class="xp-bar" style="width:57%;"></div>
+        </div>
+
+        <div style="font-size:.82rem;font-weight:700;margin:.8rem 0 .5rem;color:var(--yellow);">🏆 Achievements</div>
+        <div class="achievements">
+          <div class="ach unlocked">🩸 First Blood</div>
+          <div class="ach unlocked">✅ Patch Master</div>
+          <div class="ach unlocked">🪣 Bucket Bouncer</div>
+          <div class="ach unlocked">🔄 Repeat Offender</div>
+          <div class="ach unlocked">📡 Eagle Eye</div>
+          <div class="ach locked">🔐 Double Lock</div>
+          <div class="ach locked">🏆 Clean Slate</div>
+          <div class="ach locked">🦉 Night Owl</div>
+        </div>
+
+        <div style="margin-top:1rem;font-size:.8rem;">
+          <div style="display:flex;justify-content:space-between;color:var(--dim);margin-bottom:.3rem;">
+            <span>Scans Run</span><span style="color:var(--text);">12</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;color:var(--dim);margin-bottom:.3rem;">
+            <span>Fixes Applied</span><span style="color:var(--green);">7</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;color:var(--dim);">
+            <span>Last Scan</span><span style="color:var(--text);">2026-08-20 14:30</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</main><!-- /main -->
+
+<script>
+// Clock
+function updateClock(){
+  document.getElementById('clock').textContent =
+    new Date().toLocaleTimeString('en-GB');
+}
+updateClock();
+setInterval(updateClock,1000);
+
+// Animate score counters
+function animNum(id, target, prefix='', suffix=''){
+  const el = document.getElementById(id);
+  if(!el) return;
+  let cur = 0;
+  const step = Math.ceil(target/40);
+  const t = setInterval(()=>{
+    cur = Math.min(cur+step, target);
+    el.textContent = prefix + cur.toLocaleString() + suffix;
+    if(cur>=target) clearInterval(t);
+  },40);
+}
+window.addEventListener('DOMContentLoaded',()=>{
+  setTimeout(()=>{
+    animNum('riskScore',  74);
+    animNum('critCount',  3);
+    animNum('highCount',  5);
+    animNum('chainCount', 3);
+    animNum('breachCost', 6242000, '$');
+    animNum('ztScore',    19);
+  }, 300);
+});
+
+// Sidebar nav highlight
+document.querySelectorAll('.nav-item').forEach(item=>{
+  item.addEventListener('click',function(){
+    document.querySelectorAll('.nav-item').forEach(i=>i.classList.remove('active'));
+    this.classList.add('active');
+  });
+});
+</script>
+</body>
+</html>
