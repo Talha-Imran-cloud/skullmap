@@ -1,5 +1,7 @@
 import click
 import sys
+import colorama
+colorama.init(autoreset=True)          # ← Windows ANSI fix
 from rich.console import Console
 
 console = Console()
@@ -9,24 +11,26 @@ def print_banner():
     RESET = "\033[0m"
 
     W  = 64
-    HR = "═" * W
+    HR = "=" * W           # plain ASCII — works on CMD, PowerShell, Windows Terminal
+
     skull = [
-        "  ⠀⠀⠀⠀⢀⣀⣤⣤⣤⣤⣄⡀⠀⠀⠀⠀",
-        "  ⠀⢀⣤⣾⣿⣾⣿⣿⣿⣿⣿⣿⣷⣄⠀⠀",
-        "  ⢠⣾⣿⢛⣼⣿⣿⣿⣿⣿⣿⣿⣿⣿⣷⡀",
-        "  ⣾⣯⣷⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣧",
-        "  ⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿",
-        "  ⣿⡿⠻⢿⣿⣿⣿⣿⣿⣿⣿⣿⡿⠻⢿⡵",
-        "  ⢸⡇⠀⠀⠉⠛⠛⣿⣿⠛⠛⠉⠀⠀⣿⡇",
-        "  ⢸⣿⣀⠀⢀⣠⣴⡇⠹⣦⣄⡀⠀⣠⣿⡇",
-        "  ⠈⠻⠿⠿⣟⣿⣿⣦⣤⣼⣿⣿⠿⠿⠟⠀",
-        "  ⠀⠀⠀⠀⠸⡿⣿⣿⢿⡿⢿⠇⠀⠀⠀⠀",
-        "  ⠀⠀⠀⠀⠀⠀⠈⠁⠈⠁⠀⠀⠀⠀⠀⠀",
+        "                                                        ",
+        "   ______  _                 _  _    _  _              ",
+        "  / _____)| |               | || |  | || |             ",
+        " ( (____  | |  _   _  _   _ | || |  | || | ____   ___  ",
+        "  \\____ \\ | | | | | || | | || || |  | || ||    \\ / _ \\ ",
+        "  _____) )| |_| |_| || |_| || || |__| || || | | | |_| |",
+        " (______/ |____\\__  | \\____/|_| \\______/|_||_|_|_|\\___/ ",
+        "              (____/                                    ",
+        "                                                        ",
+        "         M U L T I - C L O U D   A T T A C K          ",
+        "           C H A I N   I N T E L L I G E N C E        ",
+        "                                                        ",
         "",
-        f"  \u2554{HR}\u2557",
-        f"  \u2551  {'SKULLMAP v2.0.0  |  Multi-Cloud Attack Chain Intelligence'.ljust(W-2)}\u2551",
-        f"  \u2551  {'GCP  .  AWS  .  Azure  .  Oracle  .  K8s  .  Cross-Cloud'.ljust(W-2)}\u2551",
-        f"  \u255a{HR}\u255d",
+        "  +" + HR + "+",
+        "  |  " + "SKULLMAP v2.0.0  |  Multi-Cloud Attack Chain Intelligence".ljust(W-2) + "|",
+        "  |  " + "GCP  .  AWS  .  Azure  .  Oracle  .  K8s  .  Cross-Cloud".ljust(W-2) + "|",
+        "  +" + HR + "+",
         "",
     ]
 
