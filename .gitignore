@@ -10,3 +10,13 @@ build/
 .DS_Store
 gcp-key.json
 oracle-key.pem
+.env
+*.pem
+*.json
+__pycache__/
+*.pyc
+reports/
+*.egg-info/
+dist/
+build/
+.venv/
