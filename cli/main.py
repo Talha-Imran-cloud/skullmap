@@ -1,43 +1,53 @@
 import click
 import sys
 import colorama
-colorama.init(autoreset=True)          # ← Windows ANSI fix
+colorama.init(autoreset=True)  # Windows ANSI fix
 from rich.console import Console
 
 console = Console()
 
 def print_banner():
     RED   = "\033[31m"
+    DIM   = "\033[2m"
     RESET = "\033[0m"
 
-    W  = 64
-    HR = "=" * W           # plain ASCII — works on CMD, PowerShell, Windows Terminal
-
     skull = [
-        "                                                        ",
-        "   ______  _                 _  _    _  _              ",
-        "  / _____)| |               | || |  | || |             ",
-        " ( (____  | |  _   _  _   _ | || |  | || | ____   ___  ",
-        "  \\____ \\ | | | | | || | | || || |  | || ||    \\ / _ \\ ",
-        "  _____) )| |_| |_| || |_| || || |__| || || | | | |_| |",
-        " (______/ |____\\__  | \\____/|_| \\______/|_||_|_|_|\\___/ ",
-        "              (____/                                    ",
-        "                                                        ",
-        "         M U L T I - C L O U D   A T T A C K          ",
-        "           C H A I N   I N T E L L I G E N C E        ",
-        "                                                        ",
+        "                                                                  ",
+        "          ██████  ██   ██ ██    ██ ██      ██      ███    ███    ",
+        "         ██       ██  ██  ██    ██ ██      ██      ████  ████    ",
+        "          █████   █████   ██    ██ ██      ██      ██ ████ ██    ",
+        "               ██ ██  ██  ██    ██ ██      ██      ██  ██  ██    ",
+        "         ██████  ██   ██   ██████  ███████ ███████ ██      ██    ",
+        "                                                                  ",
+        "                  M A P   v 2 . 0 . 0                            ",
+        "                                                                  ",
+        "          .d8888b.                                                ",
+        "         d888  Y88b  .---.                                        ",
+        "         Y88b.      /  ^  \\    Multi-Cloud Attack Chain          ",
+        "          .Y888b.  | (o)(o)|   Intelligence Platform             ",
+        "            .Y88b. |   ^   |                                      ",
+        "              Y88b  \\ === /   GCP . AWS . Azure                  ",
+        "         Y88b  d88P  |   |   Oracle . K8s . Cross-Cloud          ",
+        "          Y8888P     |   |                                        ",
+        "                    (___)                                         ",
+        "                                                                  ",
+    ]
+
+    W  = 66
+    HR = "=" * W
+
+    lines = skull + [
         "",
         "  +" + HR + "+",
-        "  |  " + "SKULLMAP v2.0.0  |  Multi-Cloud Attack Chain Intelligence".ljust(W-2) + "|",
-        "  |  " + "GCP  .  AWS  .  Azure  .  Oracle  .  K8s  .  Cross-Cloud".ljust(W-2) + "|",
+        "  |  " + "SKULLMAP v2.0.0  |  Multi-Cloud Attack Chain Intelligence".ljust(W-2) + "  |",
+        "  |  " + "GCP  .  AWS  .  Azure  .  Oracle  .  K8s  .  Cross-Cloud".ljust(W-2) + "  |",
         "  +" + HR + "+",
         "",
     ]
 
-    for line in skull:
+    for line in lines:
         sys.stdout.write(RED + line + RESET + "\n")
     sys.stdout.flush()
-
 @click.group()
 def cli():
     """💀 SkullMap — Multi-Cloud Attack Chain Intelligence Tool"""
