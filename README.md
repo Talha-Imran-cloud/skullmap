@@ -1,32 +1,45 @@
 <div align="center">
 
-⠀⠀⠀⠀⢀⣀⣤⣤⣤⣤⣄⡀⠀⠀⠀⠀
-⠀⢀⣤⣾⣿⣾⣿⣿⣿⣿⣿⣿⣷⣄⠀⠀
-⢠⣾⣿⢛⣼⣿⣿⣿⣿⣿⣿⣿⣿⣿⣷⡀
-⣾⣯⣷⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣧
-⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿
-⣿⡿⠻⢿⣿⣿⣿⣿⣿⣿⣿⣿⡿⠻⢿⡵
-⢸⡇⠀⠀⠉⠛⠛⣿⣿⠛⠛⠉⠀⠀⣿⡇
-⢸⣿⣀⠀⢀⣠⣴⡇⠹⣦⣄⡀⠀⣠⣿⡇
-⠈⠻⠿⠿⣟⣿⣿⣦⣤⣼⣿⣿⠿⠿⠟⠀
-⠀⠀⠀⠀⠸⡿⣿⣿⢿⡿⢿⠇⠀⠀⠀⠀
-⠀⠀⠀⠀⠀⠀⠈⠁⠈⠁⠀⠀⠀⠀⠀⠀
+```
+   _____ _          _ ____  ___            
+  / ____| |        | | |  \/  |            
+  \ `--.| | ___   _| | | .  . | __ _ _ __  
+   `--. \ |/ / | | | | | |\/| |/ _` | '_ \ 
+  /\__/ /   <| |_| | | | |  | | (_| | |_) |
+  \____/|_|\_\\__,_|_|_\_|  |_/\__,_| .__/ 
+                                     | |    
+                                     |_|    
+```
 
-
-# 💀 SkullMap v2.0.0
+# SkullMap v2.0.0
 
 ### Multi-Cloud Attack Chain Intelligence Tool
 
 [![Python](https://img.shields.io/badge/Python-3.10+-red?style=flat-square&logo=python)](https://python.org)
+[![PyPI](https://img.shields.io/badge/PyPI-skullmap-red?style=flat-square&logo=pypi)](https://pypi.org/project/skullmap)
 [![License](https://img.shields.io/badge/License-MIT-red?style=flat-square)](LICENSE)
-[![Clouds](https://img.shields.io/badge/Clouds-GCP%20%7C%20AWS%20%7C%20Azure%20%7C%20Oracle-red?style=flat-square)](https://github.com)
-[![AI](https://img.shields.io/badge/AI-Claude%20%7C%20Gemini-red?style=flat-square&logo=anthropic)](https://anthropic.com)
+[![Clouds](https://img.shields.io/badge/Clouds-GCP%20%7C%20AWS%20%7C%20Azure%20%7C%20Oracle-red?style=flat-square)](https://github.com/Talha-Imran-cloud/skullmap)
+[![AI](https://img.shields.io/badge/AI-Gemini-red?style=flat-square&logo=google)](https://ai.google.dev)
 
 > **"See the full attack chain before the attacker does — across every cloud."**
 
-Built by **Talha Imran** — SOC Analyst | Cloud Security | Pentesting
-
 </div>
+
+---
+
+## 🚀 Installation
+
+```bash
+pip install skullmap
+```
+
+Or from source:
+
+```bash
+git clone https://github.com/Talha-Imran-cloud/skullmap
+cd skullmap
+pip install -r requirements.txt
+```
 
 ---
 
@@ -50,41 +63,6 @@ SkullMap is the world's first **Multi-Cloud Attack Chain Intelligence Tool** tha
 
 ---
 
-## 🚀 Quick Start
-
-### Installation
-
-```bash
-git clone https://github.com/Talha-Imran-cloud/skullmap
-cd skullmap
-pip install -r requirements.txt
-```
-
-### Setup
-
-```bash
-cp .env.example .env
-# Edit .env with your cloud credentials
-```
-
-### First Scan
-
-```bash
-# GCP scan
-python -m cli.main scan --project your-gcp-project-id
-
-# AWS scan
-python -m cli.main aws-scan --region us-east-1
-
-# Azure scan
-python -m cli.main azure-scan --subscription your-subscription-id
-
-# Full scan with all features
-python -m cli.main scan --project my-project --ai --predict --economics --dna --executive
-```
-
----
-
 ## ☁️ Supported Clouds
 
 | Cloud | Status | Features |
@@ -102,7 +80,7 @@ python -m cli.main scan --project my-project --ai --predict --economics --dna --
 
 ### 🔗 Core — Attack Chain Engine
 | Feature | Flag/Command | Description |
-|---------|---------|-------------|
+|---------|-------------|-------------|
 | Chain Discovery | `--` (auto) | Links misconfigs into multi-step attack paths |
 | Visual Kill Chain | `--` (auto) | S3 → Lambda → RDS → EC2 visual map |
 | Risk Scoring | `--` (auto) | 0-100 risk score per chain |
@@ -111,31 +89,31 @@ python -m cli.main scan --project my-project --ai --predict --economics --dna --
 
 ### 🧠 AI Features
 | Feature | Flag/Command | Description |
-|---------|---------|-------------|
+|---------|-------------|-------------|
 | AI Attack Narrative | `--ai` | Full attacker story in human language |
 | Attacker Persona Mode | `--persona` | Script kiddie, APT, ransomware perspectives |
 | Predictive AI | `--predict` | Minority Report — next attack steps |
 | Attacker Brain | `--brain` | AI simulates attacker's actual thinking |
 | AI Security Chat | `--chat` / `chat` | Interactive AI security consultant |
-| NLP Scan | `ask` command | Ask security questions in plain English |
+| NLP Scan | `--nlp` | Ask security questions in plain English |
 
-### 💥 NEW — Unique Features (Not in Any Other Tool)
+### 💥 Unique Features — Not in Any Other Tool
 | Feature | Flag/Command | Description |
-|---------|---------|-------------|
-| **Blast Radius Calculator** | `--blast-radius` / `blast` | If resource is compromised, what's the domino effect? Shows ALL affected resources |
-| **Breach Cost Estimator** | `--breach-cost` / `breach-cost` | Financial impact in dollars — GDPR fines, downtime, legal, forensics |
-| **Security Timeline** | `--timeline` / `timeline` | ASCII graph of security score over time — show your progress |
-| **Digital Twin** | `--twin` / `twin` | NASA-level concept — clone infra, simulate attacks, real infra untouched |
-| **Red vs Blue Simulator** | `--simulate` / `simulate` | Live battle — see where your defenses fail against real attack techniques |
-| **Dark Web Monitor** | `dark-web` command | Check if your emails, domain, IPs are on dark web/breach databases |
-| **Gamification / XP** | `--gamify` / `profile` | Level up your security — XP, achievements, ranks |
-| **Geo Attack Tracker** | `--geo` / `geo` | Real-time attacker IP location mapping |
-| **Evidence Generator** | `--evidence` / `evidence` | Court-ready HTML/PDF/JSON reports |
-| **GitHub PR Review** | `pr-review` command | Auto security scan on every pull request — blocks dangerous PRs |
+|---------|-------------|-------------|
+| **Blast Radius Calculator** | `--blast-radius` | Domino effect — what else breaks after a breach |
+| **Breach Cost Estimator** | `--breach-cost` | Financial impact — GDPR fines, downtime, legal |
+| **Security Timeline** | `--timeline` | ASCII graph of security score over time |
+| **Digital Twin** | `--twin` | Clone infra, simulate attacks — real infra untouched |
+| **Red vs Blue Simulator** | `--simulate` | Live battle — see where your defenses fail |
+| **Dark Web Monitor** | `dark-web` | Check emails, domain, IPs on dark web |
+| **Gamification / XP** | `--gamify` | Level up your security — XP, achievements, ranks |
+| **Geo Attack Tracker** | `--geo` | Real-time attacker IP location mapping |
+| **Evidence Generator** | `--evidence` | Court-ready HTML/PDF/JSON reports |
+| **GitHub PR Review** | `pr-review` | Auto security scan — blocks dangerous PRs |
 
 ### 💰 Business Intelligence
 | Feature | Flag/Command | Description |
-|---------|---------|-------------|
+|---------|-------------|-------------|
 | Attacker Economics | `--economics` | Financial ROI per attack chain |
 | Executive Dashboard | `--executive` | One-page CISO/CEO report |
 | Industry Benchmark | `--benchmark` | Compare vs industry average |
@@ -144,7 +122,7 @@ python -m cli.main scan --project my-project --ai --predict --economics --dna --
 
 ### 🔐 Advanced Security
 | Feature | Flag/Command | Description |
-|---------|---------|-------------|
+|---------|-------------|-------------|
 | Zero Trust Score | `--zero-trust` | NIST SP 800-207 assessment |
 | Dark Web Linker | `--darkweb` | Leaked creds merged into chains |
 | Supply Chain Scan | `--supply-chain` | Secrets, packages, IaC, GitHub Actions |
@@ -153,7 +131,7 @@ python -m cli.main scan --project my-project --ai --predict --economics --dna --
 
 ### 📡 Monitoring & Alerts
 | Feature | Flag/Command | Description |
-|---------|---------|-------------|
+|---------|-------------|-------------|
 | Live Watch Mode | `watch` | Continuous scan every X minutes |
 | Threat Intelligence | `monitor` | Live threat feed + IP reputation |
 | Slack Alerts | `--slack` | Real-time war room notifications |
@@ -163,12 +141,12 @@ python -m cli.main scan --project my-project --ai --predict --economics --dna --
 
 ### 🛠️ Tools
 | Feature | Flag/Command | Description |
-|---------|---------|-------------|
+|---------|-------------|-------------|
 | Auto-Retest | `retest` | Verify fixes with before/after comparison |
-| Training Mode | `train` / `learn` | Learn cloud security with AI + quiz |
+| Training Mode | `train` | Learn cloud security with AI + quiz |
 | GitHub PR Review | `pr-review` | Auto security review on pull requests |
-| Geo Tracker | `geo` | Attacker location + block recommendations |
-| Evidence Generator | `evidence` | Court-ready PDF/HTML/JSON reports |
+| Geo Tracker | `--geo` | Attacker location + block recommendations |
+| Evidence Generator | `--evidence` | Court-ready PDF/HTML/JSON reports |
 
 ---
 
@@ -207,17 +185,16 @@ Options:
   --heatmap                  Attack probability heatmap
   --benchmark                Industry benchmark comparison
   --industry TEXT            Industry for benchmark
-  # ── NEW FLAGS ─────────────────────────────────────
-  --blast-radius             💥 Blast radius — domino effect of breach
-  --breach-cost              💰 Financial breach cost in dollars
-  --timeline                 📈 Security posture timeline graph
-  --twin                     🪞 Digital twin attack simulation
-  --simulate                 ⚔️  Red vs Blue team battle simulation
-  --gamify                   🎮 Gamification — XP & achievements
-  --nlp                      💬 Natural language scan mode
-  --evidence                 📸 Generate court-ready evidence report
-  --geo                      🌍 Geo-location attack tracker
-  --chat                     🤖 AI security chat mode
+  --blast-radius             Compliance blast radius
+  --breach-cost              Financial breach cost estimator
+  --timeline                 Security posture timeline
+  --twin                     Digital twin simulation
+  --simulate                 Red vs Blue team simulation
+  --gamify                   Gamification — XP & achievements
+  --nlp                      Natural language scan mode
+  --evidence                 Court-ready evidence report
+  --geo                      Geo-location attack tracker
+  --chat                     AI security chat mode
   -o, --output TEXT          Output directory (default: reports)
 ```
 
@@ -230,13 +207,9 @@ Options:
   -p, --profile TEXT         AWS Profile name
   --ai / --economics / --dna / --optimize
   --replay / --executive / --bounty
-  --zero-trust / --brain / --heatmap / --benchmark
-  # ── NEW FLAGS ─────────────────────────────────────
-  --blast-radius             💥 Blast radius calculator
-  --breach-cost              💰 Breach cost estimator
-  --twin                     🪞 Digital twin simulation
-  --simulate                 ⚔️  Red vs Blue simulation
-  --evidence                 📸 Evidence report generator
+  --zero-trust / --brain / --heatmap
+  --benchmark / --blast-radius / --breach-cost
+  --twin / --simulate / --evidence
   --slack / --teams / --telegram / --whatsapp
   --chat / -o, --output TEXT
 ```
@@ -249,13 +222,9 @@ Options:
   -s, --subscription TEXT    Azure Subscription ID [required]
   --ai / --economics / --dna / --optimize
   --replay / --executive / --bounty
-  --zero-trust / --brain / --heatmap / --benchmark
-  # ── NEW FLAGS ─────────────────────────────────────
-  --blast-radius             💥 Blast radius calculator
-  --breach-cost              💰 Breach cost estimator
-  --twin                     🪞 Digital twin simulation
-  --simulate                 ⚔️  Red vs Blue simulation
-  --evidence                 📸 Evidence report generator
+  --zero-trust / --brain / --heatmap
+  --benchmark / --blast-radius / --breach-cost
+  --twin / --simulate / --evidence
   --slack / --teams / --telegram / --whatsapp
   --chat / -o, --output TEXT
 ```
@@ -270,10 +239,7 @@ Options:
   --ai / --economics / --dna / --optimize
   --replay / --executive / --bounty
   --zero-trust / --brain / --heatmap
-  # ── NEW FLAGS ─────────────────────────────────────
-  --blast-radius             💥 Blast radius calculator
-  --breach-cost              💰 Breach cost estimator
-  --evidence                 📸 Evidence report generator
+  --blast-radius / --breach-cost / --evidence
   --slack / --teams / --telegram / --whatsapp
   -o, --output TEXT
 ```
@@ -289,268 +255,36 @@ Options:
   --ai / --economics / --dna / --optimize
   --replay / --executive / --bounty
   --zero-trust / --brain / --heatmap
-  # ── NEW FLAGS ─────────────────────────────────────
-  --blast-radius             💥 Blast radius calculator
-  --breach-cost              💰 Breach cost estimator
-  --twin                     🪞 Digital twin simulation
-  --simulate                 ⚔️  Red vs Blue simulation
-  --evidence                 📸 Evidence report generator
+  --blast-radius / --breach-cost / --twin / --simulate
   --slack / --teams / --telegram / --whatsapp
   -o, --output TEXT
 ```
 
----
-
-## 🆕 NEW Standalone Commands
-
-### `blast` — Blast Radius Calculator
+### Special Commands
 ```bash
-python -m cli.main blast --project PROJECT_ID [--resource RESOURCE]
+# AI Security Chat
+python -m cli.main chat --project PROJECT_ID
 
-# Examples:
-python -m cli.main blast --project my-gcp-project
-python -m cli.main blast --project my-gcp-project --resource "gs://my-bucket"
+# Training Mode
+python -m cli.main train
 
-# Output:
-# 💥 Blast Radius: CATASTROPHIC (89%)
-# → Storage Buckets exposed
-# → Lambda Functions exposed
-# → RDS Databases accessible
-# → 47 IAM roles affected
-```
+# Live Threat Monitoring
+python -m cli.main monitor --project PROJECT_ID --interval 60
 
-### `breach-cost` — Breach Cost Estimator
-```bash
-python -m cli.main breach-cost --project PROJECT_ID [OPTIONS]
+# Auto Retest
+python -m cli.main retest --project PROJECT_ID --cloud gcp
 
-Options:
-  -p, --project TEXT         Project ID [required]
-  -n, --records INT          Records at risk (default: 500000)
-  -d, --data [PII|Financial|Healthcare|Generic]
-  -i, --industry TEXT        Industry sector (default: tech)
-  -t, --downtime INT         Downtime hours (default: 24)
+# Supply Chain Scan
+python -m cli.main supply --path ./my-project
 
-# Examples:
-python -m cli.main breach-cost --project my-gcp-project
-python -m cli.main breach-cost --project my-gcp --records 2000000 --data Healthcare --industry healthcare
+# GitHub PR Review
+python -m cli.main pr-review --repo owner/repo --pr 42
 
-# Output:
-# 💰 Estimated Breach Cost: $8,742,000
-# ├── Data Breach Liability:  $4,200,000
-# ├── Downtime Cost:          $2,400,000
-# ├── GDPR Fine:              $1,200,000
-# ├── Legal Fees:             $580,000
-# └── Forensics + PR:         $362,000
-# 💡 Fix now costs: ~$175,000 (50x cheaper!)
-```
+# Watch Mode
+python -m cli.main watch --project PROJECT_ID --interval 300
 
-### `timeline` — Security Posture Timeline
-```bash
-python -m cli.main timeline --project PROJECT_ID
-
-# Output:
-# 📈 Security Score Over Time
-# 100 ░░░░░░░░░░░░░░░░░░░░
-#  80 ░░░░░░░░░░░░░██████
-#  60 ░░░░░░░░██████████
-#  40 ████████░░░░░░░░░░
-#     Jan Feb Mar Apr Aug
-#
-# 📈 Score change: +36 points (38 → 74)
-```
-
-### `twin` — Digital Twin Attack Simulation
-```bash
-python -m cli.main twin --project PROJECT_ID [--rounds N]
-
-Options:
-  -p, --project TEXT         Project ID [required]
-  -n, --rounds INT           Attack rounds (default: 4)
-
-# Examples:
-python -m cli.main twin --project my-gcp-project
-python -m cli.main twin --project my-gcp-project --rounds 6
-
-# Output:
-# 🪞 Building Digital Twin of my-gcp-project...
-# → Cloned: Cloud SQL Database
-# → Cloned: IAM Roles
-# → Cloned: Storage Buckets
-# ✅ Digital Twin ready — 8 resources cloned
-#
-# ⚔️  Attack Simulation Starting (real infra is SAFE)
-# 🎯 Testing: SQL Injection
-#   ✓ Fingerprinting database type...
-#   🛡 BLOCKED: UNION-based extraction
-#   ✅ BLOCKED — defense held (1.2s)
-#
-# 🎯 Testing: IAM Privilege Escalation
-#   ✓ Enumerating attached policies...
-#   ✓ Found wildcard permissions...
-#   ❌ VULNERABLE — attack succeeded in 3.7s
-```
-
-### `simulate` — Red vs Blue Team Simulator
-```bash
-python -m cli.main simulate --project PROJECT_ID [--rounds N]
-
-Options:
-  -p, --project TEXT         Project ID [required]
-  -n, --rounds INT           Battle rounds (default: 4)
-
-# Examples:
-python -m cli.main simulate --project my-gcp-project
-python -m cli.main simulate --project my-gcp-project --rounds 6
-
-# Output:
-# ⚔️  Red Team vs Blue Team Simulator
-# ━━━ Round 1: S3 Bucket Takeover ━━━
-# 🔴 RED TEAM:  Attempting public bucket access...
-# 🔵 BLUE TEAM: Checking bucket ACL policies...
-# ❌ RED WINS   Found public bucket! Downloading data...
-#    Detection time: 14 minutes (too late!)
-#
-# ━━━ Round 2: IAM Privilege Escalation ━━━
-# 🔴 RED TEAM:  Enumerating IAM permissions...
-# 🔵 BLUE TEAM: CloudTrail monitoring IAM calls...
-# ✅ BLUE WINS  Alert triggered — anomaly detected.
-#    Blocked in 2 seconds
-#
-# 🏆 WINNER: 🔵 BLUE TEAM (3/4 rounds)
-# 🚨 Weak points: S3 Bucket Takeover, Metadata SSRF
-```
-
-### `dark-web` — Dark Web Monitor
-```bash
-python -m cli.main dark-web --domain DOMAIN [OPTIONS]
-
-Options:
-  -d, --domain TEXT          Company domain [required]
-  -p, --project TEXT         Project ID
-  -e, --emails TEXT          Extra emails to check (multiple allowed)
-
-# Examples:
-python -m cli.main dark-web --domain mycompany.com
-python -m cli.main dark-web --domain mycompany.com \
-  --emails ceo@mycompany.com --emails admin@mycompany.com
-
-# Output:
-# 🌑 Dark Web Asset Monitor — mycompany.com
-#
-# 📧 Email breach check:
-#   💀 admin@mycompany.com — found in 3 breaches!
-#      → RockYou2024 (10B records) CRITICAL
-#      → LinkedIn 2021 (700M records) HIGH
-#   ✅ ceo@mycompany.com — clean
-#
-# 🌐 Dark web mentions:
-#   🔴 VPN access for sale — BreachForums ($2,000)
-#   🟠 Internal docs leaked — Telegram channel (Free)
-#   🟠 API keys bundle — GitHub dork (Free)
-```
-
-### `ask` — Natural Language Scanner
-```bash
-python -m cli.main ask --project PROJECT_ID [--question "YOUR QUESTION"]
-
-Options:
-  -p, --project TEXT         Project ID [required]
-  -q, --question TEXT        Security question (optional — opens interactive mode if omitted)
-
-# Examples:
-python -m cli.main ask --project my-gcp --question "Is my S3 bucket safe?"
-python -m cli.main ask --project my-gcp --question "What can a hacker do to my AWS?"
-python -m cli.main ask --project my-gcp --question "Am I GDPR compliant?"
-python -m cli.main ask --project my-gcp   # Opens interactive REPL mode
-
-# Output:
-# 💬 Question: Is my S3 bucket safe?
-# 🧠 Detected intent: storage
-# 🔍 Scanning cloud storage buckets...
-#
-# Resource              Issue                    Severity
-# gs://my-bucket-prod   Public read access       🔴 CRITICAL
-# gs://backup-2024      No versioning enabled    🟡 MEDIUM
-```
-
-### `geo` — Geo-Location Attack Tracker
-```bash
-python -m cli.main geo --project PROJECT_ID [--interval SECONDS]
-
-Options:
-  -p, --project TEXT         Project ID [required]
-  -i, --interval INT         Refresh interval for continuous mode
-
-# Output:
-# 🌍 Geo-Location Attack Tracker
-# IP Address        Location              Action                    Threat
-# 185.220.101.45    🇩🇪 Frankfurt, Germany  Storage Enumeration      🔴 CRITICAL
-# 193.32.127.232    🇷🇺 Moscow, Russia       IAM Brute-force          🔴 CRITICAL
-# 45.33.32.156      🇺🇸 Fremont, USA         Port Scan               🟡 MEDIUM
-#
-# 🚨 Block Recommendation:
-# gcloud compute firewall-rules create block-attackers \
-#   --action=DENY --source-ranges=185.220.101.45,193.32.127.232
-```
-
-### `evidence` — Evidence Generator
-```bash
-python -m cli.main evidence --project PROJECT_ID [--output DIR]
-
-Options:
-  -p, --project TEXT         Project ID [required]
-  -o, --output TEXT          Output directory (default: reports)
-
-# Output:
-# 📸 Evidence Generator
-# ✅ HTML report:  reports/evidence_20260820_143022.html
-# ✅ JSON dump:    reports/evidence_20260820_143022.json
-# ✅ PDF report:   reports/evidence_20260820_143022.pdf
-# ⚖️  Court-ready evidence saved.
-```
-
-### `profile` — Gamification & XP
-```bash
-python -m cli.main profile --project PROJECT_ID
-
-# Output:
-# 💀 SkullMap Security Profile
-# ⚔️  Penetration Tester  •  3,450 XP
-#
-# ████████████████░░░░░░  3,450/6,000 XP to 🧠 Red Team Lead
-#
-# 🏆 Achievements:
-# ✅ 🩸 First Blood      +100 XP
-# ✅ ✅ Patch Master      +500 XP
-# ✅ 🪣 Bucket Bouncer   +300 XP
-# ❌ 🔐 Double Lock      (Enable MFA on all accounts)
-# 🔒 ??? Secret          (???)
-```
-
-### `pr-review` — GitHub PR Security Review
-```bash
-python -m cli.main pr-review --owner OWNER --repo REPO --pr NUMBER [--demo]
-
-Options:
-  -o, --owner TEXT           GitHub owner/org [required]
-  -r, --repo TEXT            Repository name [required]
-  -n, --pr INT               PR number [required]
-  --demo                     Run demo scan (no GitHub token needed)
-
-# Examples:
-python -m cli.main pr-review --owner myorg --repo myapp --pr 42
-python -m cli.main pr-review --demo   # demo mode — no token needed
-
-# Output:
-# 🔍 Scanning PR #42 — myorg/myapp
-#   ⚠ config.py — 2 issue(s)
-#   ✓ routes.py
-#
-# File        Type    Issue                    Severity  Fix
-# config.py   Secret  AWS Credential           🔴 CRITICAL  Rotate + use Secret Manager
-# config.py   Secret  Hardcoded Password       🔴 CRITICAL  Move to env variable
-#
-# ❌ PR BLOCKED — 2 CRITICAL issues found!
+# Version
+python -m cli.main version
 ```
 
 ---
@@ -561,65 +295,47 @@ python -m cli.main pr-review --demo   # demo mode — no token needed
 # Basic GCP scan
 python -m cli.main scan --project my-gcp-project
 
-# Full scan with AI + all new features + alerts
+# Full scan with AI + alerts
 python -m cli.main scan --project my-gcp-project \
   --ai --predict --economics --dna --executive \
-  --blast-radius --breach-cost --timeline \
-  --twin --simulate --evidence \
   --slack --telegram
 
 # Bug bounty mode
 python -m cli.main scan --project my-gcp-project \
-  --bounty --target "company-name" --dna --evidence
+  --bounty --target "company-name" --dna
 
 # APT attacker perspective
 python -m cli.main scan --project my-gcp-project \
-  --ai --persona apt --brain --replay --twin
+  --ai --persona apt --brain --replay
 
-# Management report (dollars + compliance)
-python -m cli.main scan --project my-gcp-project \
-  --executive --breach-cost --blast-radius --evidence
-
-# Full AWS scan with new features
+# Full AWS scan
 python -m cli.main aws-scan --region us-east-1 \
-  --ai --economics --zero-trust --heatmap \
-  --blast-radius --breach-cost --simulate
+  --ai --economics --zero-trust --heatmap
 
 # Cross-cloud with everything
 python -m cli.main cross-scan \
   --project my-gcp \
   --subscription my-azure-sub \
   --region us-east-1 \
-  --ai --economics --executive \
-  --blast-radius --twin --evidence
+  --ai --economics --executive --blast-radius
 
-# Check dark web exposure
-python -m cli.main dark-web --domain mycompany.com \
-  --emails admin@mycompany.com --emails ceo@mycompany.com
+# Digital twin simulation
+python -m cli.main scan --project my-gcp --twin
 
-# Ask in plain English
-python -m cli.main ask --project my-gcp \
-  --question "Am I GDPR compliant?"
+# Red vs Blue simulation
+python -m cli.main scan --project my-gcp --simulate
 
-# Simulate attacks
-python -m cli.main twin --project my-gcp --rounds 6
-python -m cli.main simulate --project my-gcp --rounds 4
+# Dark web check
+python -m cli.main scan --project my-gcp-project \
+  --darkweb --emails admin@company.com
 
-# Track security progress over time
-python -m cli.main timeline --project my-gcp
-
-# See how much a breach would cost
-python -m cli.main breach-cost --project my-gcp \
-  --records 1000000 --data PII --industry tech
-
-# Continuous watch + Telegram alerts
+# Continuous watch
 python -m cli.main watch --project my-gcp-project --interval 300
+
+# Live threat monitoring
 python -m cli.main monitor --project my-gcp-project --interval 60
 
-# GitHub PR review
-python -m cli.main pr-review --owner myorg --repo myapp --pr 42
-
-# Train yourself
+# Security training
 python -m cli.main train
 
 # AI chat
@@ -656,7 +372,6 @@ ORACLE_REGION=us-ashburn-1
 
 # AI
 GEMINI_API_KEY=your-gemini-key
-ANTHROPIC_API_KEY=your-anthropic-key
 
 # Alerts
 SLACK_WEBHOOK_URL=https://hooks.slack.com/...
@@ -671,11 +386,8 @@ TWILIO_WHATSAPP_TO=+923001234567
 # GitHub
 GITHUB_TOKEN=your-github-token
 
-# Dark Web — get key from: https://haveibeenpwned.com/API/Key
+# Dark Web
 HIBP_API_KEY=your-hibp-key
-
-# Geo Tracker — ip-api.com used by default (free, no key needed)
-GEO_API_KEY=
 
 # Scan Settings
 WATCH_INTERVAL=300
@@ -714,17 +426,17 @@ skullmap/
 │   │   ├── benchmarking.py         # Industry benchmarking
 │   │   ├── ai_chat.py              # AI security chat
 │   │   ├── training_mode.py        # Security training
-│   │   ├── gamification.py         # 🆕 XP system & achievements
-│   │   ├── nlp_scan.py             # 🆕 Natural language scanner
-│   │   ├── evidence_generator.py   # 🆕 Court-ready evidence reports
-│   │   ├── geo_tracker.py          # 🆕 Geo attack tracker
-│   │   ├── github_pr_review.py     # 🆕 GitHub PR security reviewer
-│   │   ├── blast_radius.py         # 🆕 Blast radius calculator
-│   │   ├── breach_cost.py          # 🆕 Breach cost estimator
-│   │   ├── security_timeline.py    # 🆕 Security posture timeline
-│   │   ├── digital_twin.py         # 🆕 Digital twin simulator
-│   │   ├── darkweb_monitor.py      # 🆕 Dark web monitor
-│   │   └── redblue_sim.py          # 🆕 Red vs Blue simulator
+│   │   ├── gamification.py         # XP system & achievements
+│   │   ├── nlp_scan.py             # Natural language scanner
+│   │   ├── evidence_generator.py   # Court-ready evidence reports
+│   │   ├── geo_tracker.py          # Geo attack tracker
+│   │   ├── github_pr_review.py     # GitHub PR security reviewer
+│   │   ├── blast_radius.py         # Blast radius calculator
+│   │   ├── breach_cost.py          # Breach cost estimator
+│   │   ├── security_timeline.py    # Security posture timeline
+│   │   ├── digital_twin.py         # Digital twin simulator
+│   │   ├── darkweb_monitor.py      # Dark web monitor
+│   │   └── redblue_sim.py          # Red vs Blue simulator
 │   ├── ai/
 │   │   ├── narrator.py             # AI attack narrative
 │   │   ├── predictor.py            # Predictive AI
@@ -761,7 +473,6 @@ azure-mgmt-storage
 azure-mgmt-authorization
 oci
 google-generativeai
-anthropic
 rich
 click
 requests
@@ -769,19 +480,7 @@ python-dotenv
 schedule
 pyfiglet
 flask
-reportlab          # Optional — for PDF evidence reports
 ```
-
----
-
-## 👨‍💻 Author
-
-**Talha Imran**
-- 🔐 SOC Analyst | Cloud Security | Pentesting
-- 🌐 Website: [cloudsentrix.netlify.app](https://cloudsentrix.netlify.app)
-- 💼 LinkedIn: [talha-imran-583a44420](https://www.linkedin.com/in/talha-imran-583a44420)
-- 🐙 GitHub: [Talha-Imran-cloud](https://github.com/Talha-Imran-cloud)
-- 📦 PyPI: [talha_imran01](https://pypi.org/user/talha_imran01)
 
 ---
 
@@ -804,6 +503,13 @@ If SkullMap helped you find security issues, please:
 
 **💀 SkullMap — See the full attack chain before the attacker does**
 
-*Built with ❤️ by Talha Imran*
+---
+
+**Talha Imran** — SOC Analyst | Cloud Security | Pentesting
+
+[![Website](https://img.shields.io/badge/Website-cloudsentrix.netlify.app-red?style=flat-square)](https://cloudsentrix.netlify.app)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-Talha%20Imran-blue?style=flat-square&logo=linkedin)](https://www.linkedin.com/in/talha-imran-583a44420)
+[![GitHub](https://img.shields.io/badge/GitHub-Talha--Imran--cloud-black?style=flat-square&logo=github)](https://github.com/Talha-Imran-cloud)
+[![PyPI](https://img.shields.io/badge/PyPI-talha__imran01-red?style=flat-square&logo=pypi)](https://pypi.org/user/talha_imran01)
 
 </div>
