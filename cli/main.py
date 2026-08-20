@@ -8,46 +8,34 @@ console = Console()
 
 def print_banner():
     RED   = "\033[31m"
-    DIM   = "\033[2m"
     RESET = "\033[0m"
 
+    W  = 64
+    HR = "═" * W
     skull = [
-        "                                                                  ",
-        "          ██████  ██   ██ ██    ██ ██      ██      ███    ███    ",
-        "         ██       ██  ██  ██    ██ ██      ██      ████  ████    ",
-        "          █████   █████   ██    ██ ██      ██      ██ ████ ██    ",
-        "               ██ ██  ██  ██    ██ ██      ██      ██  ██  ██    ",
-        "         ██████  ██   ██   ██████  ███████ ███████ ██      ██    ",
-        "                                                                  ",
-        "                  M A P   v 2 . 0 . 0                            ",
-        "                                                                  ",
-        "          .d8888b.                                                ",
-        "         d888  Y88b  .---.                                        ",
-        "         Y88b.      /  ^  \\    Multi-Cloud Attack Chain          ",
-        "          .Y888b.  | (o)(o)|   Intelligence Platform             ",
-        "            .Y88b. |   ^   |                                      ",
-        "              Y88b  \\ === /   GCP . AWS . Azure                  ",
-        "         Y88b  d88P  |   |   Oracle . K8s . Cross-Cloud          ",
-        "          Y8888P     |   |                                        ",
-        "                    (___)                                         ",
-        "                                                                  ",
-    ]
-
-    W  = 66
-    HR = "=" * W
-
-    lines = skull + [
+        "  ⠀⠀⠀⠀⢀⣀⣤⣤⣤⣤⣄⡀⠀⠀⠀⠀",
+        "  ⠀⢀⣤⣾⣿⣾⣿⣿⣿⣿⣿⣿⣷⣄⠀⠀",
+        "  ⢠⣾⣿⢛⣼⣿⣿⣿⣿⣿⣿⣿⣿⣿⣷⡀",
+        "  ⣾⣯⣷⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣧",
+        "  ⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿",
+        "  ⣿⡿⠻⢿⣿⣿⣿⣿⣿⣿⣿⣿⡿⠻⢿⡵",
+        "  ⢸⡇⠀⠀⠉⠛⠛⣿⣿⠛⠛⠉⠀⠀⣿⡇",
+        "  ⢸⣿⣀⠀⢀⣠⣴⡇⠹⣦⣄⡀⠀⣠⣿⡇",
+        "  ⠈⠻⠿⠿⣟⣿⣿⣦⣤⣼⣿⣿⠿⠿⠟⠀",
+        "  ⠀⠀⠀⠀⠸⡿⣿⣿⢿⡿⢿⠇⠀⠀⠀⠀",
+        "  ⠀⠀⠀⠀⠀⠀⠈⠁⠈⠁⠀⠀⠀⠀⠀⠀",
         "",
-        "  +" + HR + "+",
-        "  |  " + "SKULLMAP v2.0.0  |  Multi-Cloud Attack Chain Intelligence".ljust(W-2) + "  |",
-        "  |  " + "GCP  .  AWS  .  Azure  .  Oracle  .  K8s  .  Cross-Cloud".ljust(W-2) + "  |",
-        "  +" + HR + "+",
+        f"  ╔{HR}╗",
+        f"  ║  {'SKULLMAP v2.0.0  |  Multi-Cloud Attack Chain Intelligence'.ljust(W-2)}║",
+        f"  ║  {'GCP  .  AWS  .  Azure  .  Oracle  .  K8s  .  Cross-Cloud'.ljust(W-2)}║",
+        f"  ╚{HR}╝",
         "",
     ]
 
-    for line in lines:
+    for line in skull:
         sys.stdout.write(RED + line + RESET + "\n")
     sys.stdout.flush()
+
 @click.group()
 def cli():
     """💀 SkullMap — Multi-Cloud Attack Chain Intelligence Tool"""
@@ -937,6 +925,18 @@ def evidence(project, output):
     """📸 Generate court-ready evidence report"""
     from cli.engine.evidence_generator import EvidenceGenerator
     EvidenceGenerator(output).generate([], project)
+
+# ─────────────────────────────────────────────
+#  WEB DASHBOARD
+# ─────────────────────────────────────────────
+@cli.command()
+@click.option("--project",  "-p", required=True, help="GCP Project ID")
+@click.option("--live",           is_flag=True,  help="Enable live refresh mode")
+@click.option("--interval", "-i", default=300,   help="Refresh interval in seconds")
+def dashboard(project, live, interval):
+    """🖥️  Launch live security dashboard in browser"""
+    from cli.engine.web_dashboard import WebDashboard
+    WebDashboard(project).launch(live=live, interval=interval)
 
 # ─────────────────────────────────────────────
 #  VERSION

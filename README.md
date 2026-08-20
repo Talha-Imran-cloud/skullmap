@@ -24,6 +24,10 @@
 
 > **"See the full attack chain before the attacker does — across every cloud."**
 
+---
+
+![SkullMap Live Dashboard](screenshots/dashboard.png)
+
 </div>
 
 ---
@@ -58,8 +62,35 @@ SkullMap is the world's first **Multi-Cloud Attack Chain Intelligence Tool** wit
 - 💰 **Breach Cost Estimator** — financial impact in dollars
 - 🪞 **Digital Twin** — simulate attacks on virtual copy, real infra untouched
 - ⚔️ **Red vs Blue Simulator** — live battle simulation on your infra
+- 🖥️ **Live Web Dashboard** — real-time security overview in your browser
 
 **No other tool combines all 48 features in one place.**
+
+---
+
+## 🖥️ Web Dashboard & Landing Page
+
+SkullMap ships with a built-in **Live Security Dashboard** and a **Landing Page** — open them directly in your browser:
+
+```bash
+# Open the Live Security Dashboard
+start web/dashboard.html
+
+# Open the Landing Page
+start web/index.html
+```
+
+> On Linux/Mac use `open web/dashboard.html` instead of `start`.
+
+The dashboard shows:
+- 📊 **Risk Score** — 0–100 live security rating
+- 🔴 **Critical / High Findings** — with severity breakdown
+- 💀 **Active Attack Chains** — multi-step attack paths
+- 💰 **Breach Cost Estimate** — real-time dollar impact
+- 🔐 **Zero Trust Score** — NIST SP 800-207 assessment
+- 🔍 **Recent Findings** — resource-level details
+- ⚔️ **Simulation Panel** — Digital Twin & Red vs Blue
+- 🎮 **Gamification** — XP, ranks, achievements
 
 ---
 
@@ -89,9 +120,9 @@ SkullMap is the world's first **Multi-Cloud Attack Chain Intelligence Tool** wit
 | 5 | **Smart Fix / Max Disruption** | `--optimize` | One fix that breaks maximum chains |
 
 ```bash
-python -m cli.main scan --project my-gcp-project
-python -m cli.main scan --project my-gcp-project --dna
-python -m cli.main scan --project my-gcp-project --optimize
+skullmap scan --project my-gcp-project
+skullmap scan --project my-gcp-project --dna
+skullmap scan --project my-gcp-project --optimize
 ```
 
 ---
@@ -108,14 +139,14 @@ python -m cli.main scan --project my-gcp-project --optimize
 | 11 | **NLP Natural Language Scan** | `--nlp` | Ask security questions in plain English |
 
 ```bash
-python -m cli.main scan --project my-gcp-project --ai
-python -m cli.main scan --project my-gcp-project --ai --persona apt
-python -m cli.main scan --project my-gcp-project --ai --persona ransomware
-python -m cli.main scan --project my-gcp-project --ai --persona script_kiddie
-python -m cli.main scan --project my-gcp-project --predict
-python -m cli.main scan --project my-gcp-project --brain
-python -m cli.main chat --project my-gcp-project
-python -m cli.main scan --project my-gcp-project --nlp
+skullmap scan --project my-gcp-project --ai
+skullmap scan --project my-gcp-project --ai --persona apt
+skullmap scan --project my-gcp-project --ai --persona ransomware
+skullmap scan --project my-gcp-project --ai --persona script_kiddie
+skullmap scan --project my-gcp-project --predict
+skullmap scan --project my-gcp-project --brain
+skullmap chat --project my-gcp-project
+skullmap scan --project my-gcp-project --nlp
 ```
 
 ---
@@ -136,16 +167,16 @@ python -m cli.main scan --project my-gcp-project --nlp
 | 21 | **GitHub PR Auto Review** | `pr-review` | Auto security scan — blocks dangerous PRs |
 
 ```bash
-python -m cli.main scan --project my-gcp-project --blast-radius
-python -m cli.main scan --project my-gcp-project --breach-cost
-python -m cli.main scan --project my-gcp-project --timeline
-python -m cli.main scan --project my-gcp-project --twin
-python -m cli.main scan --project my-gcp-project --simulate
-python -m cli.main dark-web --domain mycompany.com --emails admin@mycompany.com
-python -m cli.main scan --project my-gcp-project --gamify
-python -m cli.main scan --project my-gcp-project --geo
-python -m cli.main scan --project my-gcp-project --evidence
-python -m cli.main pr-review --repo owner/repo --pr 42
+skullmap scan --project my-gcp-project --blast-radius
+skullmap scan --project my-gcp-project --breach-cost
+skullmap scan --project my-gcp-project --timeline
+skullmap scan --project my-gcp-project --twin
+skullmap scan --project my-gcp-project --simulate
+skullmap dark-web --domain mycompany.com --emails admin@mycompany.com
+skullmap scan --project my-gcp-project --gamify
+skullmap scan --project my-gcp-project --geo
+skullmap scan --project my-gcp-project --evidence
+skullmap pr-review --repo owner/repo --pr 42
 ```
 
 ---
@@ -161,13 +192,13 @@ python -m cli.main pr-review --repo owner/repo --pr 42
 | 26 | **Compliance Blast Radius** | `--blast-radius` | SOC2, ISO27001, GDPR, PCI DSS status |
 
 ```bash
-python -m cli.main scan --project my-gcp-project --economics
-python -m cli.main scan --project my-gcp-project --executive
-python -m cli.main scan --project my-gcp-project --benchmark --industry fintech
-python -m cli.main scan --project my-gcp-project --benchmark --industry healthcare
-python -m cli.main scan --project my-gcp-project --benchmark --industry saas
-python -m cli.main scan --project my-gcp-project --bounty --target "company-name"
-python -m cli.main scan --project my-gcp-project --blast-radius
+skullmap scan --project my-gcp-project --economics
+skullmap scan --project my-gcp-project --executive
+skullmap scan --project my-gcp-project --benchmark --industry fintech
+skullmap scan --project my-gcp-project --benchmark --industry healthcare
+skullmap scan --project my-gcp-project --benchmark --industry saas
+skullmap scan --project my-gcp-project --bounty --target "company-name"
+skullmap scan --project my-gcp-project --blast-radius
 ```
 
 ---
@@ -183,12 +214,12 @@ python -m cli.main scan --project my-gcp-project --blast-radius
 | 31 | **Attack Replay Timeline** | `--replay` | Cinematic timeline — minute by minute |
 
 ```bash
-python -m cli.main scan --project my-gcp-project --zero-trust
-python -m cli.main scan --project my-gcp-project --darkweb --emails admin@company.com
-python -m cli.main scan --project my-gcp-project --supply-chain
-python -m cli.main supply --path ./my-project
-python -m cli.main scan --project my-gcp-project --heatmap
-python -m cli.main scan --project my-gcp-project --replay
+skullmap scan --project my-gcp-project --zero-trust
+skullmap scan --project my-gcp-project --darkweb --emails admin@company.com
+skullmap scan --project my-gcp-project --supply-chain
+skullmap supply --path ./my-project
+skullmap scan --project my-gcp-project --heatmap
+skullmap scan --project my-gcp-project --replay
 ```
 
 ---
@@ -205,13 +236,13 @@ python -m cli.main scan --project my-gcp-project --replay
 | 37 | **WhatsApp Alerts** | `--whatsapp` | Twilio WhatsApp alerts |
 
 ```bash
-python -m cli.main watch --project my-gcp-project --interval 300
-python -m cli.main monitor --project my-gcp-project --interval 60
-python -m cli.main scan --project my-gcp-project --slack
-python -m cli.main scan --project my-gcp-project --teams
-python -m cli.main scan --project my-gcp-project --telegram
-python -m cli.main scan --project my-gcp-project --whatsapp
-python -m cli.main scan --project my-gcp-project --slack --teams --telegram --whatsapp
+skullmap watch --project my-gcp-project --interval 300
+skullmap monitor --project my-gcp-project --interval 60
+skullmap scan --project my-gcp-project --slack
+skullmap scan --project my-gcp-project --teams
+skullmap scan --project my-gcp-project --telegram
+skullmap scan --project my-gcp-project --whatsapp
+skullmap scan --project my-gcp-project --slack --teams --telegram --whatsapp
 ```
 
 ---
@@ -228,13 +259,13 @@ python -m cli.main scan --project my-gcp-project --slack --teams --telegram --wh
 | 43 | **Cross-Cloud Scanner** | `cross-scan` | GCP + AWS + Azure combined chains |
 
 ```bash
-python -m cli.main scan --project my-gcp-project-id
-python -m cli.main aws-scan --region us-east-1
-python -m cli.main aws-scan --region eu-west-1 --profile my-profile
-python -m cli.main azure-scan --subscription my-subscription-id
-python -m cli.main oracle-scan --tenancy my-tenancy-id --region us-ashburn-1
-python -m cli.main scan --project my-gcp-project --k8s
-python -m cli.main cross-scan \
+skullmap scan --project my-gcp-project-id
+skullmap aws-scan --region us-east-1
+skullmap aws-scan --region eu-west-1 --profile my-profile
+skullmap azure-scan --subscription my-subscription-id
+skullmap oracle-scan --tenancy my-tenancy-id --region us-ashburn-1
+skullmap scan --project my-gcp-project --k8s
+skullmap cross-scan \
   --project my-gcp-project \
   --subscription my-azure-sub \
   --region us-east-1
@@ -253,12 +284,12 @@ python -m cli.main cross-scan \
 | 48 | **Attacker Economics ROI** | `--economics` | $ ROI per minute for attacker |
 
 ```bash
-python -m cli.main retest --project my-gcp-project --cloud gcp
-python -m cli.main retest --project my-aws --cloud aws
-python -m cli.main train
-python -m cli.main watch --project my-gcp-project --interval 300
-python -m cli.main scan --project my-gcp-project
-python -m cli.main scan --project my-gcp-project --economics
+skullmap retest --project my-gcp-project --cloud gcp
+skullmap retest --project my-aws --cloud aws
+skullmap train
+skullmap watch --project my-gcp-project --interval 300
+skullmap scan --project my-gcp-project
+skullmap scan --project my-gcp-project --economics
 ```
 
 ---
@@ -267,27 +298,27 @@ python -m cli.main scan --project my-gcp-project --economics
 
 ```bash
 # Full GCP scan — all features
-python -m cli.main scan --project my-gcp-project \
+skullmap scan --project my-gcp-project \
   --ai --predict --brain --economics --dna \
   --executive --zero-trust --heatmap --replay \
   --blast-radius --breach-cost --evidence \
   --slack --telegram
 
 # Bug bounty mode
-python -m cli.main scan --project my-gcp-project \
+skullmap scan --project my-gcp-project \
   --bounty --target "company-name" --dna --evidence
 
 # APT simulation
-python -m cli.main scan --project my-gcp-project \
+skullmap scan --project my-gcp-project \
   --ai --persona apt --brain --replay --twin
 
 # Full AWS scan
-python -m cli.main aws-scan --region us-east-1 \
+skullmap aws-scan --region us-east-1 \
   --ai --economics --zero-trust --heatmap \
   --benchmark --industry fintech
 
 # Cross-cloud everything
-python -m cli.main cross-scan \
+skullmap cross-scan \
   --project my-gcp \
   --subscription my-azure-sub \
   --region us-east-1 \
@@ -296,11 +327,11 @@ python -m cli.main cross-scan \
   --slack --telegram
 
 # Digital twin + Red vs Blue
-python -m cli.main scan --project my-gcp-project \
+skullmap scan --project my-gcp-project \
   --twin --simulate --brain
 
 # Dark web + supply chain
-python -m cli.main scan --project my-gcp-project \
+skullmap scan --project my-gcp-project \
   --darkweb --emails admin@company.com \
   --supply-chain --evidence
 ```

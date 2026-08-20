@@ -1,0 +1,82 @@
+# ── GCP Settings ─────────────────────────────
+GCP_PROJECT_ID=your-gcp-project-id
+GOOGLE_APPLICATION_CREDENTIALS=D:\Skullmap\gcp-key.json
+
+# ── Azure Settings ────────────────────────────
+AZURE_SUBSCRIPTION_ID=your-azure-subscription-id
+AZURE_TENANT_ID=your-azure-tenant-id
+AZURE_CLIENT_ID=your-azure-client-id
+AZURE_CLIENT_SECRET=your-azure-client-secret
+
+# ── AWS Settings ──────────────────────────────
+AWS_ACCESS_KEY_ID=your-aws-access-key-id
+AWS_SECRET_ACCESS_KEY=your-aws-secret-access-key
+AWS_SESSION_TOKEN=
+AWS_REGION=us-east-1
+
+# ── Oracle Cloud Settings ─────────────────────
+ORACLE_TENANCY_ID=your-oracle-tenancy-id
+ORACLE_USER_ID=your-oracle-user-id
+ORACLE_FINGERPRINT=your-key-fingerprint
+ORACLE_KEY_FILE=D:\Skullmap\oracle-key.pem
+ORACLE_REGION=us-ashburn-1
+ORACLE_CONFIG_FILE=
+
+# ── Gemini AI ─────────────────────────────────
+GEMINI_API_KEY=your-gemini-api-key-here
+
+# ── Anthropic AI ──────────────────────────────
+ANTHROPIC_API_KEY=
+
+# ── Slack Alerts ──────────────────────────────
+SLACK_WEBHOOK_URL=
+
+# ── Teams Alerts ──────────────────────────────
+TEAMS_WEBHOOK_URL=
+
+# ── Telegram Alerts ───────────────────────────
+TELEGRAM_BOT_TOKEN=your-telegram-bot-token
+TELEGRAM_CHAT_ID=your-telegram-chat-id
+
+# ── WhatsApp Alerts (Twilio) ──────────────────
+TWILIO_ACCOUNT_SID=your-twilio-account-sid
+TWILIO_AUTH_TOKEN=your-twilio-auth-token
+TWILIO_WHATSAPP_FROM=+14155238886
+TWILIO_WHATSAPP_TO=+923001234567
+
+# ── GitHub PR Review ──────────────────────────
+GITHUB_TOKEN=your-github-personal-access-token
+GITHUB_REPO=username/repository-name
+
+# ── Dark Web (HaveIBeenPwned) ─────────────────
+# Get free key: https://haveibeenpwned.com/API/Key
+HIBP_API_KEY=your-hibp-api-key-here
+
+# ── Blast Radius / Breach Cost ────────────────
+# No extra keys needed — uses scan findings
+
+# ── Digital Twin ──────────────────────────────
+# No extra keys needed — runs locally
+
+# ── Red vs Blue Simulator ─────────────────────
+# No extra keys needed — runs locally
+
+# ── Security Timeline ─────────────────────────
+# Saved locally to: reports/.skull_timeline.json
+TIMELINE_FILE=reports/.skull_timeline.json
+
+# ── Gamification ──────────────────────────────
+# XP profile saved locally to: reports/.skull_profile.json
+PROFILE_FILE=reports/.skull_profile.json
+
+# ── Evidence Generator ────────────────────────
+EVIDENCE_DIR=reports/evidence
+
+# ── Geo Tracker ───────────────────────────────
+# Uses ip-api.com (free, no key needed)
+# Optional: add key for higher rate limits
+GEO_API_KEY=
+
+# ── Scan Settings ─────────────────────────────
+WATCH_INTERVAL=300
+OUTPUT_DIR=reports
