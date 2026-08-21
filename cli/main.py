@@ -1,90 +1,95 @@
 import click
 import sys
-import colorama
-colorama.init(autoreset=True)  # Windows ANSI fix
+import os
 from rich.console import Console
 
 console = Console()
 
 def print_banner():
     RED   = "\033[31m"
+    BOLD  = "\033[1m"
     RESET = "\033[0m"
 
-    W  = 64
-    HR = "═" * W
+    # Enable UTF-8 on Windows
+    if sys.platform == "win32":
+        os.system("chcp 65001 > nul 2>&1")
+
     skull = [
-        "  ⠀⠀⠀⠀⢀⣀⣤⣤⣤⣤⣄⡀⠀⠀⠀⠀",
-        "  ⠀⢀⣤⣾⣿⣾⣿⣿⣿⣿⣿⣿⣷⣄⠀⠀",
-        "  ⢠⣾⣿⢛⣼⣿⣿⣿⣿⣿⣿⣿⣿⣿⣷⡀",
-        "  ⣾⣯⣷⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣧",
-        "  ⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿",
-        "  ⣿⡿⠻⢿⣿⣿⣿⣿⣿⣿⣿⣿⡿⠻⢿⡵",
-        "  ⢸⡇⠀⠀⠉⠛⠛⣿⣿⠛⠛⠉⠀⠀⣿⡇",
-        "  ⢸⣿⣀⠀⢀⣠⣴⡇⠹⣦⣄⡀⠀⣠⣿⡇",
-        "  ⠈⠻⠿⠿⣟⣿⣿⣦⣤⣼⣿⣿⠿⠿⠟⠀",
-        "  ⠀⠀⠀⠀⠸⡿⣿⣿⢿⡿⢿⠇⠀⠀⠀⠀",
-        "  ⠀⠀⠀⠀⠀⠀⠈⠁⠈⠁⠀⠀⠀⠀⠀⠀",
-        "",
-        f"  ╔{HR}╗",
-        f"  ║  {'SKULLMAP v2.0.0  |  Multi-Cloud Attack Chain Intelligence'.ljust(W-2)}║",
-        f"  ║  {'GCP  .  AWS  .  Azure  .  Oracle  .  K8s  .  Cross-Cloud'.ljust(W-2)}║",
-        f"  ╚{HR}╝",
-        "",
+        r"   _____ _          _ ____  ___            ",
+        r"  / ____| |        | | |  \/  |            ",
+        r"  \ `--.| | ___   _| | | .  . | __ _ _ __  ",
+        r"   `--. \ |/ / | | | | | |\/| |/ _` | '_ \ ",
+        r"  /\__/ /   <| |_| | | | |  | | (_| | |_) |",
+        r"  \____/|_|\_\\__,_|_|_\_|  |_/\__,_| .__/ ",
+        r"                                     | |    ",
+        r"                                     |_|    ",
     ]
 
+    box_width = 56
+    hr = "=" * box_width
+
+    print("")
     for line in skull:
-        sys.stdout.write(RED + line + RESET + "\n")
-    sys.stdout.flush()
+        print(f"{BOLD}{RED}{line}{RESET}")
+    print("")
+    print(f"  {RED}{hr}{RESET}")
+    print(f"  {BOLD}{RED}  SKULLMAP v2.0.0  |  Multi-Cloud Attack Chain Intel{RESET}")
+    print(f"  {RED}  GCP . AWS . Azure . Oracle . K8s . Cross-Cloud{RESET}")
+    print(f"  {RED}  Powered by Gemini AI  |  pip install skullmap{RESET}")
+    print(f"  {RED}{hr}{RESET}")
+    print("")
+
 
 @click.group()
 def cli():
     """💀 SkullMap — Multi-Cloud Attack Chain Intelligence Tool"""
     print_banner()
 
+
 # ─────────────────────────────────────────────
 #  GCP SCAN
 # ─────────────────────────────────────────────
 @cli.command()
-@click.option("--project",      "-p", required=True,   help="GCP Project ID")
-@click.option("--watch",        "-w", is_flag=True,    help="Enable watch mode")
-@click.option("--interval",     "-i", default=300,     help="Watch interval (seconds)")
-@click.option("--ai",                 is_flag=True,    help="Generate AI attack narrative")
-@click.option("--predict",            is_flag=True,    help="Predict next attack steps")
-@click.option("--darkweb",            is_flag=True,    help="Check dark web leaks")
-@click.option("--emails",       "-e", multiple=True,   help="Emails to check on dark web")
+@click.option("--project",      "-p", required=True,    help="GCP Project ID")
+@click.option("--watch",        "-w", is_flag=True,     help="Enable watch mode")
+@click.option("--interval",     "-i", default=300,      help="Watch interval (seconds)")
+@click.option("--ai",                 is_flag=True,     help="Generate AI attack narrative")
+@click.option("--predict",            is_flag=True,     help="Predict next attack steps")
+@click.option("--darkweb",            is_flag=True,     help="Check dark web leaks")
+@click.option("--emails",       "-e", multiple=True,    help="Emails to check on dark web")
 @click.option("--persona",
     type=click.Choice(["script_kiddie", "apt", "ransomware"]),
     help="Attacker persona mode")
-@click.option("--slack",              is_flag=True,    help="Send Slack alerts")
-@click.option("--teams",              is_flag=True,    help="Send Teams alerts")
-@click.option("--telegram",           is_flag=True,    help="Send Telegram alerts")
-@click.option("--whatsapp",           is_flag=True,    help="Send WhatsApp alerts")
-@click.option("--economics",          is_flag=True,    help="Show attacker economics")
-@click.option("--dna",                is_flag=True,    help="Generate chain DNA fingerprint")
-@click.option("--optimize",           is_flag=True,    help="Show max chain disruption fix")
-@click.option("--k8s",                is_flag=True,    help="Include Kubernetes scan")
-@click.option("--replay",             is_flag=True,    help="Show attack replay timeline")
-@click.option("--supply-chain",       is_flag=True,    help="Scan supply chain")
-@click.option("--executive",          is_flag=True,    help="Show executive dashboard")
-@click.option("--retest",             is_flag=True,    help="Auto retest after fix")
-@click.option("--bounty",             is_flag=True,    help="Bug bounty mode")
-@click.option("--target",       "-t", default="target",help="Bug bounty target name")
-@click.option("--zero-trust",         is_flag=True,    help="Zero trust assessment")
-@click.option("--brain",              is_flag=True,    help="Attacker brain simulator")
-@click.option("--threat-intel",       is_flag=True,    help="Live threat intelligence")
-@click.option("--heatmap",            is_flag=True,    help="Attack probability heatmap")
-@click.option("--benchmark",          is_flag=True,    help="Industry benchmark comparison")
+@click.option("--slack",              is_flag=True,     help="Send Slack alerts")
+@click.option("--teams",              is_flag=True,     help="Send Teams alerts")
+@click.option("--telegram",           is_flag=True,     help="Send Telegram alerts")
+@click.option("--whatsapp",           is_flag=True,     help="Send WhatsApp alerts")
+@click.option("--economics",          is_flag=True,     help="Show attacker economics")
+@click.option("--dna",                is_flag=True,     help="Generate chain DNA fingerprint")
+@click.option("--optimize",           is_flag=True,     help="Show max chain disruption fix")
+@click.option("--k8s",                is_flag=True,     help="Include Kubernetes scan")
+@click.option("--replay",             is_flag=True,     help="Show attack replay timeline")
+@click.option("--supply-chain",       is_flag=True,     help="Scan supply chain")
+@click.option("--executive",          is_flag=True,     help="Show executive dashboard")
+@click.option("--retest",             is_flag=True,     help="Auto retest after fix")
+@click.option("--bounty",             is_flag=True,     help="Bug bounty mode")
+@click.option("--target",       "-t", default="target", help="Bug bounty target name")
+@click.option("--zero-trust",         is_flag=True,     help="Zero trust assessment")
+@click.option("--brain",              is_flag=True,     help="Attacker brain simulator")
+@click.option("--threat-intel",       is_flag=True,     help="Live threat intelligence")
+@click.option("--heatmap",            is_flag=True,     help="Attack probability heatmap")
+@click.option("--benchmark",          is_flag=True,     help="Industry benchmark comparison")
 @click.option("--industry",           default="general",help="Industry for benchmark")
-@click.option("--blast-radius",       is_flag=True,    help="Blast radius calculator")
-@click.option("--breach-cost",        is_flag=True,    help="Breach cost estimator")
-@click.option("--timeline",           is_flag=True,    help="Security posture timeline")
-@click.option("--twin",               is_flag=True,    help="Digital twin attack simulation")
-@click.option("--simulate",           is_flag=True,    help="Red vs Blue team simulation")
-@click.option("--gamify",             is_flag=True,    help="Gamification & XP system")
-@click.option("--nlp",                is_flag=True,    help="Natural language scan")
-@click.option("--evidence",           is_flag=True,    help="Generate evidence report")
-@click.option("--geo",                is_flag=True,    help="Geo-location attack tracker")
-@click.option("--chat",               is_flag=True,    help="AI security chat mode")
+@click.option("--blast-radius",       is_flag=True,     help="Compliance blast radius")
+@click.option("--breach-cost",        is_flag=True,     help="Financial breach cost estimator")
+@click.option("--timeline",           is_flag=True,     help="Security posture timeline")
+@click.option("--twin",               is_flag=True,     help="Digital twin simulation")
+@click.option("--simulate",           is_flag=True,     help="Red vs Blue simulation")
+@click.option("--gamify",             is_flag=True,     help="Gamification XP system")
+@click.option("--nlp",                is_flag=True,     help="Natural language scan")
+@click.option("--evidence",           is_flag=True,     help="Court-ready evidence report")
+@click.option("--geo",                is_flag=True,     help="Geo attack tracker")
+@click.option("--chat",               is_flag=True,     help="AI security chat mode")
 @click.option("--output",       "-o", default="reports",help="Output directory")
 def scan(project, watch, interval, ai, predict, darkweb, emails,
          persona, slack, teams, telegram, whatsapp, economics, dna,
@@ -94,24 +99,24 @@ def scan(project, watch, interval, ai, predict, darkweb, emails,
          twin, simulate, gamify, nlp, evidence, geo, chat, output):
     """💀 Scan GCP project for attack chains"""
 
-    from cli.scanner.gcp_scanner         import GCPScanner
-    from cli.engine.chain_builder        import ChainBuilder
-    from cli.engine.risk_scorer          import RiskScorer
-    from cli.engine.economics            import AttackerEconomics
-    from cli.engine.chain_dna           import ChainDNA
-    from cli.engine.smart_fix           import SmartFix
-    from cli.engine.replay_timeline     import AttackReplayTimeline
-    from cli.engine.supply_chain        import SupplyChainDetector
+    from cli.scanner.gcp_scanner      import GCPScanner
+    from cli.engine.chain_builder     import ChainBuilder
+    from cli.engine.risk_scorer       import RiskScorer
+    from cli.engine.economics         import AttackerEconomics
+    from cli.engine.chain_dna        import ChainDNA
+    from cli.engine.smart_fix        import SmartFix
+    from cli.engine.replay_timeline  import AttackReplayTimeline
+    from cli.engine.supply_chain     import SupplyChainDetector
     from cli.engine.executive_dashboard import ExecutiveDashboard
-    from cli.engine.auto_retest         import AutoRetest
-    from cli.engine.bug_bounty          import BugBountyMode
-    from cli.engine.zero_trust          import ZeroTrustScorer
-    from cli.engine.attacker_brain      import AttackerBrain
-    from cli.engine.threat_intel        import ThreatIntelFeed
-    from cli.engine.heatmap             import AttackHeatmap
-    from cli.engine.benchmarking        import SecurityBenchmarking
-    from cli.engine.ai_chat             import AISecurityChat
-    from cli.scanner.live_watch         import LiveWatcher
+    from cli.engine.auto_retest      import AutoRetest
+    from cli.engine.bug_bounty       import BugBountyMode
+    from cli.engine.zero_trust       import ZeroTrustScorer
+    from cli.engine.attacker_brain   import AttackerBrain
+    from cli.engine.threat_intel     import ThreatIntelFeed
+    from cli.engine.heatmap          import AttackHeatmap
+    from cli.engine.benchmarking     import SecurityBenchmarking
+    from cli.engine.ai_chat          import AISecurityChat
+    from cli.scanner.live_watch      import LiveWatcher
 
     if watch:
         LiveWatcher(project, interval).run_watch()
@@ -149,7 +154,7 @@ def scan(project, watch, interval, ai, predict, darkweb, emails,
     scorer      = RiskScorer(chains, findings)
     risk_report = scorer.display_risk_report()
 
-    # ── Original features ──────────────────────────────────────────────
+    if blast_radius:  scorer.calculate_compliance_blast()
     if economics:     AttackerEconomics(chains, findings).display_economics_report()
     if dna:           ChainDNA(chains).display_dna_report()
     if optimize:      SmartFix(chains, findings).display_fix_report()
@@ -158,59 +163,42 @@ def scan(project, watch, interval, ai, predict, darkweb, emails,
     if zero_trust:    ZeroTrustScorer(chains, findings).display_zero_trust_report()
     if brain:         AttackerBrain(chains, findings, project).simulate_all_personas()
     if threat_intel:  ThreatIntelFeed().display_live_threats(project)
-    if heatmap:       AttackHeatmap().display(project, findings)
+    if heatmap:       AttackHeatmap(chains, findings).display_heatmap()
     if benchmark:     SecurityBenchmarking(chains, findings, risk_report, industry).display_benchmark_report()
     if bounty:        BugBountyMode(chains, findings, target=target).display_bounty_report()
 
-    # ── NEW features ───────────────────────────────────────────────────
-    if blast_radius:
-        from cli.engine.blast_radius import BlastRadiusCalculator
-        BlastRadiusCalculator().display(
-            resource=f"GCP Project: {project}",
-            resource_type="Storage Buckets",
-            findings=findings,
-            project_id=project,
-        )
-
     if breach_cost:
         from cli.engine.breach_cost import BreachCostEstimator
-        BreachCostEstimator().display(
-            findings=findings, project_id=project
-        )
+        BreachCostEstimator(chains, findings).display_report()
 
     if timeline:
         from cli.engine.security_timeline import SecurityTimeline
-        tl = SecurityTimeline()
-        tl.record(project, risk_report.get("score", 50) if isinstance(risk_report, dict) else 50, findings)
-        tl.display(project)
+        SecurityTimeline(chains, findings).display_timeline()
 
     if twin:
         from cli.engine.digital_twin import DigitalTwin
-        DigitalTwin().display_summary(project, findings)
+        DigitalTwin(chains, findings, project).run_simulation()
 
     if simulate:
         from cli.engine.redblue_sim import RedBlueSim
-        RedBlueSim().run(project, findings)
+        RedBlueSim(chains, findings).run_simulation()
 
     if gamify:
-        from cli.engine.gamification import GamificationEngine
-        gam = GamificationEngine()
-        gam.record_scan(findings)
-        gam.display_profile()
+        from cli.engine.gamification import Gamification
+        Gamification(chains, findings).display_profile()
 
     if nlp:
         from cli.engine.nlp_scan import NLPScanner
-        NLPScanner().interactive(project)
+        NLPScanner(findings, chains, project).interactive_mode()
 
     if evidence:
         from cli.engine.evidence_generator import EvidenceGenerator
-        EvidenceGenerator(output).generate(findings, project)
+        EvidenceGenerator(chains, findings, project).generate_report()
 
     if geo:
         from cli.engine.geo_tracker import GeoTracker
-        GeoTracker().display_live_map(project)
+        GeoTracker(findings).display_geo_report()
 
-    # ── AI features ───────────────────────────────────────────────────
     if ai:
         from cli.ai.narrator import AttackNarrator
         narrator = AttackNarrator()
@@ -222,33 +210,33 @@ def scan(project, watch, interval, ai, predict, darkweb, emails,
 
     if predict:
         from cli.ai.predictor import AttackPredictor
-        AttackPredictor().predict_next_steps(chains, findings)
-        AttackPredictor().predict_chain_evolution(chains)
+        predictor = AttackPredictor()
+        predictor.predict_next_steps(chains, findings)
+        predictor.predict_chain_evolution(chains)
 
-    # ── Alerts ────────────────────────────────────────────────────────
     if slack:
         from cli.alerts.slack_alert import SlackAlerter
-        alerter = SlackAlerter()
-        alerter.send_all_chain_alerts(chains)
-        alerter.send_scan_summary(findings, chains, project)
+        s = SlackAlerter()
+        s.send_all_chain_alerts(chains)
+        s.send_scan_summary(findings, chains, project)
 
     if teams:
         from cli.alerts.teams_alert import TeamsAlerter
-        alerter = TeamsAlerter()
-        alerter.send_all_chain_alerts(chains)
-        alerter.send_scan_summary(findings, chains, project)
+        t = TeamsAlerter()
+        t.send_all_chain_alerts(chains)
+        t.send_scan_summary(findings, chains, project)
 
     if telegram:
         from cli.alerts.telegram_alert import TelegramAlerter
-        alerter = TelegramAlerter()
-        alerter.send_all_chain_alerts(chains)
-        alerter.send_scan_summary(findings, chains, project)
+        tg = TelegramAlerter()
+        tg.send_all_chain_alerts(chains)
+        tg.send_scan_summary(findings, chains, project)
 
     if whatsapp:
         from cli.alerts.whatsapp_alert import WhatsAppAlerter
-        alerter = WhatsAppAlerter()
-        alerter.send_all_chain_alerts(chains)
-        alerter.send_scan_summary(findings, chains, project)
+        wa = WhatsAppAlerter()
+        wa.send_all_chain_alerts(chains)
+        wa.send_scan_summary(findings, chains, project)
 
     if chat:
         AISecurityChat(findings, chains, project).start_chat()
@@ -257,6 +245,7 @@ def scan(project, watch, interval, ai, predict, darkweb, emails,
         AutoRetest(project, cloud="gcp").run_full_retest()
 
     _save_report(findings, chains, risk_report, project, output)
+
 
 # ─────────────────────────────────────────────
 #  AWS SCAN
@@ -278,11 +267,11 @@ def scan(project, watch, interval, ai, predict, darkweb, emails,
 @click.option("--heatmap",            is_flag=True,        help="Attack probability heatmap")
 @click.option("--benchmark",          is_flag=True,        help="Industry benchmark")
 @click.option("--industry",           default="general",   help="Industry for benchmark")
-@click.option("--blast-radius",       is_flag=True,        help="Blast radius calculator")
+@click.option("--blast-radius",       is_flag=True,        help="Compliance blast radius")
 @click.option("--breach-cost",        is_flag=True,        help="Breach cost estimator")
 @click.option("--twin",               is_flag=True,        help="Digital twin simulation")
 @click.option("--simulate",           is_flag=True,        help="Red vs Blue simulation")
-@click.option("--evidence",           is_flag=True,        help="Generate evidence report")
+@click.option("--evidence",           is_flag=True,        help="Evidence generator")
 @click.option("--slack",              is_flag=True,        help="Slack alerts")
 @click.option("--teams",              is_flag=True,        help="Teams alerts")
 @click.option("--telegram",           is_flag=True,        help="Telegram alerts")
@@ -292,24 +281,24 @@ def scan(project, watch, interval, ai, predict, darkweb, emails,
 def aws_scan(region, profile, ai, predict, economics, dna, optimize,
              replay, executive, bounty, target, zero_trust, brain,
              heatmap, benchmark, industry, blast_radius, breach_cost,
-             twin, simulate, evidence,
-             slack, teams, telegram, whatsapp, chat, output):
+             twin, simulate, evidence, slack, teams, telegram, whatsapp,
+             chat, output):
     """🟡 Scan AWS account for attack chains"""
 
-    from cli.scanner.aws_scanner         import AWSScanner
-    from cli.engine.chain_builder        import ChainBuilder
-    from cli.engine.risk_scorer          import RiskScorer
-    from cli.engine.economics            import AttackerEconomics
-    from cli.engine.chain_dna           import ChainDNA
-    from cli.engine.smart_fix           import SmartFix
-    from cli.engine.replay_timeline     import AttackReplayTimeline
+    from cli.scanner.aws_scanner       import AWSScanner
+    from cli.engine.chain_builder      import ChainBuilder
+    from cli.engine.risk_scorer        import RiskScorer
+    from cli.engine.economics          import AttackerEconomics
+    from cli.engine.chain_dna        import ChainDNA
+    from cli.engine.smart_fix        import SmartFix
+    from cli.engine.replay_timeline  import AttackReplayTimeline
     from cli.engine.executive_dashboard import ExecutiveDashboard
-    from cli.engine.bug_bounty          import BugBountyMode
-    from cli.engine.zero_trust          import ZeroTrustScorer
-    from cli.engine.attacker_brain      import AttackerBrain
-    from cli.engine.heatmap             import AttackHeatmap
-    from cli.engine.benchmarking        import SecurityBenchmarking
-    from cli.engine.ai_chat             import AISecurityChat
+    from cli.engine.bug_bounty       import BugBountyMode
+    from cli.engine.zero_trust       import ZeroTrustScorer
+    from cli.engine.attacker_brain   import AttackerBrain
+    from cli.engine.heatmap          import AttackHeatmap
+    from cli.engine.benchmarking     import SecurityBenchmarking
+    from cli.engine.ai_chat          import AISecurityChat
 
     console.print(
         f"\n  💀 Starting SkullMap AWS scan — Region: {region}\n",
@@ -330,6 +319,7 @@ def aws_scan(region, profile, ai, predict, economics, dna, optimize,
     scorer      = RiskScorer(chains, findings)
     risk_report = scorer.display_risk_report()
 
+    if blast_radius:  scorer.calculate_compliance_blast()
     if economics:     AttackerEconomics(chains, findings).display_economics_report()
     if dna:           ChainDNA(chains).display_dna_report()
     if optimize:      SmartFix(chains, findings).display_fix_report()
@@ -337,25 +327,25 @@ def aws_scan(region, profile, ai, predict, economics, dna, optimize,
     if executive:     ExecutiveDashboard(chains, findings, risk_report).display_dashboard()
     if zero_trust:    ZeroTrustScorer(chains, findings).display_zero_trust_report()
     if brain:         AttackerBrain(chains, findings, f"AWS-{region}").simulate_all_personas()
-    if heatmap:       AttackHeatmap().display(f"AWS-{region}", findings)
+    if heatmap:       AttackHeatmap(chains, findings).display_heatmap()
     if benchmark:     SecurityBenchmarking(chains, findings, risk_report, industry).display_benchmark_report()
     if bounty:        BugBountyMode(chains, findings, target=target).display_bounty_report()
 
-    if blast_radius:
-        from cli.engine.blast_radius import BlastRadiusCalculator
-        BlastRadiusCalculator().display("AWS Account", "IAM Roles", findings, f"AWS-{region}")
     if breach_cost:
         from cli.engine.breach_cost import BreachCostEstimator
-        BreachCostEstimator().display(findings=findings, project_id=f"AWS-{region}")
+        BreachCostEstimator(chains, findings).display_report()
+
     if twin:
         from cli.engine.digital_twin import DigitalTwin
-        DigitalTwin().display_summary(f"AWS-{region}", findings)
+        DigitalTwin(chains, findings, f"AWS-{region}").run_simulation()
+
     if simulate:
         from cli.engine.redblue_sim import RedBlueSim
-        RedBlueSim().run(f"AWS-{region}", findings)
+        RedBlueSim(chains, findings).run_simulation()
+
     if evidence:
         from cli.engine.evidence_generator import EvidenceGenerator
-        EvidenceGenerator(output).generate(findings, f"AWS-{region}")
+        EvidenceGenerator(chains, findings, f"AWS-{region}").generate_report()
 
     if ai:
         from cli.ai.narrator import AttackNarrator
@@ -363,6 +353,7 @@ def aws_scan(region, profile, ai, predict, economics, dna, optimize,
     if predict:
         from cli.ai.predictor import AttackPredictor
         AttackPredictor().predict_next_steps(chains, findings)
+
     if slack:
         from cli.alerts.slack_alert import SlackAlerter
         s = SlackAlerter()
@@ -388,6 +379,7 @@ def aws_scan(region, profile, ai, predict, economics, dna, optimize,
 
     _save_report(findings, chains, risk_report, f"aws_{region}", output)
 
+
 # ─────────────────────────────────────────────
 #  AZURE SCAN
 # ─────────────────────────────────────────────
@@ -406,11 +398,11 @@ def aws_scan(region, profile, ai, predict, economics, dna, optimize,
 @click.option("--heatmap",            is_flag=True,     help="Attack probability heatmap")
 @click.option("--benchmark",          is_flag=True,     help="Industry benchmark")
 @click.option("--industry",           default="general",help="Industry for benchmark")
-@click.option("--blast-radius",       is_flag=True,     help="Blast radius calculator")
+@click.option("--blast-radius",       is_flag=True,     help="Compliance blast radius")
 @click.option("--breach-cost",        is_flag=True,     help="Breach cost estimator")
 @click.option("--twin",               is_flag=True,     help="Digital twin simulation")
 @click.option("--simulate",           is_flag=True,     help="Red vs Blue simulation")
-@click.option("--evidence",           is_flag=True,     help="Generate evidence report")
+@click.option("--evidence",           is_flag=True,     help="Evidence generator")
 @click.option("--slack",              is_flag=True,     help="Slack alerts")
 @click.option("--teams",              is_flag=True,     help="Teams alerts")
 @click.option("--telegram",           is_flag=True,     help="Telegram alerts")
@@ -420,27 +412,27 @@ def aws_scan(region, profile, ai, predict, economics, dna, optimize,
 def azure_scan(subscription, ai, economics, dna, optimize, replay,
                executive, bounty, target, zero_trust, brain, heatmap,
                benchmark, industry, blast_radius, breach_cost,
-               twin, simulate, evidence,
-               slack, teams, telegram, whatsapp, chat, output):
+               twin, simulate, evidence, slack, teams, telegram,
+               whatsapp, chat, output):
     """🔵 Scan Azure subscription for attack chains"""
 
-    from cli.scanner.azure_scanner       import AzureScanner
-    from cli.engine.chain_builder        import ChainBuilder
-    from cli.engine.risk_scorer          import RiskScorer
-    from cli.engine.economics            import AttackerEconomics
-    from cli.engine.chain_dna           import ChainDNA
-    from cli.engine.smart_fix           import SmartFix
-    from cli.engine.replay_timeline     import AttackReplayTimeline
+    from cli.scanner.azure_scanner     import AzureScanner
+    from cli.engine.chain_builder      import ChainBuilder
+    from cli.engine.risk_scorer        import RiskScorer
+    from cli.engine.economics          import AttackerEconomics
+    from cli.engine.chain_dna        import ChainDNA
+    from cli.engine.smart_fix        import SmartFix
+    from cli.engine.replay_timeline  import AttackReplayTimeline
     from cli.engine.executive_dashboard import ExecutiveDashboard
-    from cli.engine.bug_bounty          import BugBountyMode
-    from cli.engine.zero_trust          import ZeroTrustScorer
-    from cli.engine.attacker_brain      import AttackerBrain
-    from cli.engine.heatmap             import AttackHeatmap
-    from cli.engine.benchmarking        import SecurityBenchmarking
-    from cli.engine.ai_chat             import AISecurityChat
+    from cli.engine.bug_bounty       import BugBountyMode
+    from cli.engine.zero_trust       import ZeroTrustScorer
+    from cli.engine.attacker_brain   import AttackerBrain
+    from cli.engine.heatmap          import AttackHeatmap
+    from cli.engine.benchmarking     import SecurityBenchmarking
+    from cli.engine.ai_chat          import AISecurityChat
 
     console.print(
-        f"\n  💀 Starting SkullMap Azure scan — Subscription: {subscription}\n",
+        f"\n  💀 Starting SkullMap Azure scan on: {subscription}\n",
         style="bold red"
     )
 
@@ -458,6 +450,7 @@ def azure_scan(subscription, ai, economics, dna, optimize, replay,
     scorer      = RiskScorer(chains, findings)
     risk_report = scorer.display_risk_report()
 
+    if blast_radius:  scorer.calculate_compliance_blast()
     if economics:     AttackerEconomics(chains, findings).display_economics_report()
     if dna:           ChainDNA(chains).display_dna_report()
     if optimize:      SmartFix(chains, findings).display_fix_report()
@@ -465,29 +458,29 @@ def azure_scan(subscription, ai, economics, dna, optimize, replay,
     if executive:     ExecutiveDashboard(chains, findings, risk_report).display_dashboard()
     if zero_trust:    ZeroTrustScorer(chains, findings).display_zero_trust_report()
     if brain:         AttackerBrain(chains, findings, subscription).simulate_all_personas()
-    if heatmap:       AttackHeatmap().display(subscription, findings)
+    if heatmap:       AttackHeatmap(chains, findings).display_heatmap()
     if benchmark:     SecurityBenchmarking(chains, findings, risk_report, industry).display_benchmark_report()
     if bounty:        BugBountyMode(chains, findings, target=target).display_bounty_report()
 
-    if blast_radius:
-        from cli.engine.blast_radius import BlastRadiusCalculator
-        BlastRadiusCalculator().display("Azure Subscription", "IAM Roles", findings, subscription)
     if breach_cost:
         from cli.engine.breach_cost import BreachCostEstimator
-        BreachCostEstimator().display(findings=findings, project_id=subscription)
+        BreachCostEstimator(chains, findings).display_report()
     if twin:
         from cli.engine.digital_twin import DigitalTwin
-        DigitalTwin().display_summary(subscription, findings)
+        DigitalTwin(chains, findings, subscription).run_simulation()
     if simulate:
         from cli.engine.redblue_sim import RedBlueSim
-        RedBlueSim().run(subscription, findings)
+        RedBlueSim(chains, findings).run_simulation()
     if evidence:
         from cli.engine.evidence_generator import EvidenceGenerator
-        EvidenceGenerator(output).generate(findings, subscription)
+        EvidenceGenerator(chains, findings, subscription).generate_report()
 
     if ai:
         from cli.ai.narrator import AttackNarrator
         AttackNarrator().generate_narrative(chains, findings, subscription)
+    if predict:
+        from cli.ai.predictor import AttackPredictor
+        AttackPredictor().predict_next_steps(chains, findings)
     if slack:
         from cli.alerts.slack_alert import SlackAlerter
         s = SlackAlerter()
@@ -513,48 +506,49 @@ def azure_scan(subscription, ai, economics, dna, optimize, replay,
 
     _save_report(findings, chains, risk_report, subscription, output)
 
+
 # ─────────────────────────────────────────────
 #  ORACLE SCAN
 # ─────────────────────────────────────────────
 @cli.command("oracle-scan")
-@click.option("--tenancy",  "-t", required=True,        help="Oracle Tenancy ID")
+@click.option("--tenancy",  "-t", required=True,         help="Oracle Tenancy ID")
 @click.option("--region",   "-r", default="us-ashburn-1",help="Oracle Region")
-@click.option("--ai",             is_flag=True,         help="AI attack narrative")
-@click.option("--economics",      is_flag=True,         help="Attacker economics")
-@click.option("--dna",            is_flag=True,         help="Chain DNA fingerprint")
-@click.option("--optimize",       is_flag=True,         help="Max disruption fix")
-@click.option("--replay",         is_flag=True,         help="Attack replay timeline")
-@click.option("--executive",      is_flag=True,         help="Executive dashboard")
-@click.option("--bounty",         is_flag=True,         help="Bug bounty mode")
-@click.option("--zero-trust",     is_flag=True,         help="Zero trust assessment")
-@click.option("--brain",          is_flag=True,         help="Attacker brain simulator")
-@click.option("--heatmap",        is_flag=True,         help="Attack probability heatmap")
-@click.option("--blast-radius",   is_flag=True,         help="Blast radius calculator")
-@click.option("--breach-cost",    is_flag=True,         help="Breach cost estimator")
-@click.option("--evidence",       is_flag=True,         help="Generate evidence report")
-@click.option("--slack",          is_flag=True,         help="Slack alerts")
-@click.option("--teams",          is_flag=True,         help="Teams alerts")
-@click.option("--telegram",       is_flag=True,         help="Telegram alerts")
-@click.option("--whatsapp",       is_flag=True,         help="WhatsApp alerts")
-@click.option("--output",   "-o", default="reports",    help="Output directory")
+@click.option("--ai",             is_flag=True,          help="AI attack narrative")
+@click.option("--economics",      is_flag=True,          help="Attacker economics")
+@click.option("--dna",            is_flag=True,          help="Chain DNA fingerprint")
+@click.option("--optimize",       is_flag=True,          help="Max disruption fix")
+@click.option("--replay",         is_flag=True,          help="Attack replay timeline")
+@click.option("--executive",      is_flag=True,          help="Executive dashboard")
+@click.option("--bounty",         is_flag=True,          help="Bug bounty mode")
+@click.option("--zero-trust",     is_flag=True,          help="Zero trust assessment")
+@click.option("--brain",          is_flag=True,          help="Attacker brain simulator")
+@click.option("--heatmap",        is_flag=True,          help="Attack probability heatmap")
+@click.option("--blast-radius",   is_flag=True,          help="Compliance blast radius")
+@click.option("--breach-cost",    is_flag=True,          help="Breach cost estimator")
+@click.option("--evidence",       is_flag=True,          help="Evidence generator")
+@click.option("--slack",          is_flag=True,          help="Slack alerts")
+@click.option("--teams",          is_flag=True,          help="Teams alerts")
+@click.option("--telegram",       is_flag=True,          help="Telegram alerts")
+@click.option("--whatsapp",       is_flag=True,          help="WhatsApp alerts")
+@click.option("--output",   "-o", default="reports",     help="Output directory")
 def oracle_scan(tenancy, region, ai, economics, dna, optimize, replay,
                 executive, bounty, zero_trust, brain, heatmap,
                 blast_radius, breach_cost, evidence,
                 slack, teams, telegram, whatsapp, output):
     """🟠 Scan Oracle Cloud for attack chains"""
 
-    from cli.scanner.oracle_scanner      import OracleScanner
-    from cli.engine.chain_builder        import ChainBuilder
-    from cli.engine.risk_scorer          import RiskScorer
-    from cli.engine.economics            import AttackerEconomics
-    from cli.engine.chain_dna           import ChainDNA
-    from cli.engine.smart_fix           import SmartFix
-    from cli.engine.replay_timeline     import AttackReplayTimeline
+    from cli.scanner.oracle_scanner     import OracleScanner
+    from cli.engine.chain_builder       import ChainBuilder
+    from cli.engine.risk_scorer         import RiskScorer
+    from cli.engine.economics           import AttackerEconomics
+    from cli.engine.chain_dna         import ChainDNA
+    from cli.engine.smart_fix         import SmartFix
+    from cli.engine.replay_timeline   import AttackReplayTimeline
     from cli.engine.executive_dashboard import ExecutiveDashboard
-    from cli.engine.bug_bounty          import BugBountyMode
-    from cli.engine.zero_trust          import ZeroTrustScorer
-    from cli.engine.attacker_brain      import AttackerBrain
-    from cli.engine.heatmap             import AttackHeatmap
+    from cli.engine.bug_bounty        import BugBountyMode
+    from cli.engine.zero_trust        import ZeroTrustScorer
+    from cli.engine.attacker_brain    import AttackerBrain
+    from cli.engine.heatmap           import AttackHeatmap
 
     console.print(
         f"\n  💀 Starting SkullMap Oracle scan — Tenancy: {tenancy}\n",
@@ -575,6 +569,7 @@ def oracle_scan(tenancy, region, ai, economics, dna, optimize, replay,
     scorer      = RiskScorer(chains, findings)
     risk_report = scorer.display_risk_report()
 
+    if blast_radius:  scorer.calculate_compliance_blast()
     if economics:     AttackerEconomics(chains, findings).display_economics_report()
     if dna:           ChainDNA(chains).display_dna_report()
     if optimize:      SmartFix(chains, findings).display_fix_report()
@@ -582,19 +577,14 @@ def oracle_scan(tenancy, region, ai, economics, dna, optimize, replay,
     if executive:     ExecutiveDashboard(chains, findings, risk_report).display_dashboard()
     if zero_trust:    ZeroTrustScorer(chains, findings).display_zero_trust_report()
     if brain:         AttackerBrain(chains, findings, tenancy).simulate_all_personas()
-    if heatmap:       AttackHeatmap().display(tenancy, findings)
+    if heatmap:       AttackHeatmap(chains, findings).display_heatmap()
     if bounty:        BugBountyMode(chains, findings, target=tenancy).display_bounty_report()
-
-    if blast_radius:
-        from cli.engine.blast_radius import BlastRadiusCalculator
-        BlastRadiusCalculator().display("Oracle Tenancy", "IAM Roles", findings, tenancy)
     if breach_cost:
         from cli.engine.breach_cost import BreachCostEstimator
-        BreachCostEstimator().display(findings=findings, project_id=tenancy)
+        BreachCostEstimator(chains, findings).display_report()
     if evidence:
         from cli.engine.evidence_generator import EvidenceGenerator
-        EvidenceGenerator(output).generate(findings, tenancy)
-
+        EvidenceGenerator(chains, findings, tenancy).generate_report()
     if ai:
         from cli.ai.narrator import AttackNarrator
         AttackNarrator().generate_narrative(chains, findings, tenancy)
@@ -621,6 +611,7 @@ def oracle_scan(tenancy, region, ai, economics, dna, optimize, replay,
 
     _save_report(findings, chains, risk_report, f"oracle_{tenancy}", output)
 
+
 # ─────────────────────────────────────────────
 #  CROSS-CLOUD SCAN
 # ─────────────────────────────────────────────
@@ -638,11 +629,10 @@ def oracle_scan(tenancy, region, ai, economics, dna, optimize, replay,
 @click.option("--zero-trust",         is_flag=True,        help="Zero trust assessment")
 @click.option("--brain",              is_flag=True,        help="Attacker brain simulator")
 @click.option("--heatmap",            is_flag=True,        help="Attack probability heatmap")
-@click.option("--blast-radius",       is_flag=True,        help="Blast radius calculator")
+@click.option("--blast-radius",       is_flag=True,        help="Compliance blast radius")
 @click.option("--breach-cost",        is_flag=True,        help="Breach cost estimator")
 @click.option("--twin",               is_flag=True,        help="Digital twin simulation")
 @click.option("--simulate",           is_flag=True,        help="Red vs Blue simulation")
-@click.option("--evidence",           is_flag=True,        help="Generate evidence report")
 @click.option("--slack",              is_flag=True,        help="Slack alerts")
 @click.option("--teams",              is_flag=True,        help="Teams alerts")
 @click.option("--telegram",           is_flag=True,        help="Telegram alerts")
@@ -651,24 +641,23 @@ def oracle_scan(tenancy, region, ai, economics, dna, optimize, replay,
 def cross_scan(project, subscription, region, ai, economics, dna,
                optimize, replay, executive, bounty, zero_trust,
                brain, heatmap, blast_radius, breach_cost,
-               twin, simulate, evidence,
-               slack, teams, telegram, whatsapp, output):
+               twin, simulate, slack, teams, telegram, whatsapp, output):
     """🔴 Cross-cloud scan — GCP + AWS + Azure + Oracle"""
 
-    from cli.scanner.gcp_scanner         import GCPScanner
-    from cli.scanner.aws_scanner         import AWSScanner
-    from cli.scanner.azure_scanner       import AzureScanner
-    from cli.engine.chain_builder        import ChainBuilder
-    from cli.engine.risk_scorer          import RiskScorer
-    from cli.engine.economics            import AttackerEconomics
-    from cli.engine.chain_dna           import ChainDNA
-    from cli.engine.smart_fix           import SmartFix
-    from cli.engine.replay_timeline     import AttackReplayTimeline
+    from cli.scanner.gcp_scanner       import GCPScanner
+    from cli.scanner.aws_scanner       import AWSScanner
+    from cli.scanner.azure_scanner     import AzureScanner
+    from cli.engine.chain_builder      import ChainBuilder
+    from cli.engine.risk_scorer        import RiskScorer
+    from cli.engine.economics          import AttackerEconomics
+    from cli.engine.chain_dna        import ChainDNA
+    from cli.engine.smart_fix        import SmartFix
+    from cli.engine.replay_timeline  import AttackReplayTimeline
     from cli.engine.executive_dashboard import ExecutiveDashboard
-    from cli.engine.bug_bounty          import BugBountyMode
-    from cli.engine.zero_trust          import ZeroTrustScorer
-    from cli.engine.attacker_brain      import AttackerBrain
-    from cli.engine.heatmap             import AttackHeatmap
+    from cli.engine.bug_bounty       import BugBountyMode
+    from cli.engine.zero_trust       import ZeroTrustScorer
+    from cli.engine.attacker_brain   import AttackerBrain
+    from cli.engine.heatmap          import AttackHeatmap
 
     console.print(
         f"\n  💀 Cross-Cloud: GCP[{project}] + AWS[{region}] + Azure[{subscription}]\n",
@@ -692,6 +681,7 @@ def cross_scan(project, subscription, region, ai, economics, dna,
     scorer      = RiskScorer(chains, all_findings)
     risk_report = scorer.display_risk_report()
 
+    if blast_radius:  scorer.calculate_compliance_blast()
     if economics:     AttackerEconomics(chains, all_findings).display_economics_report()
     if dna:           ChainDNA(chains).display_dna_report()
     if optimize:      SmartFix(chains, all_findings).display_fix_report()
@@ -699,25 +689,17 @@ def cross_scan(project, subscription, region, ai, economics, dna,
     if executive:     ExecutiveDashboard(chains, all_findings, risk_report).display_dashboard()
     if zero_trust:    ZeroTrustScorer(chains, all_findings).display_zero_trust_report()
     if brain:         AttackerBrain(chains, all_findings, "cross-cloud").simulate_all_personas()
-    if heatmap:       AttackHeatmap().display("cross-cloud", all_findings)
+    if heatmap:       AttackHeatmap(chains, all_findings).display_heatmap()
     if bounty:        BugBountyMode(chains, all_findings).display_bounty_report()
-
-    if blast_radius:
-        from cli.engine.blast_radius import BlastRadiusCalculator
-        BlastRadiusCalculator().display("Cross-Cloud", "IAM Roles", all_findings, "cross-cloud")
     if breach_cost:
         from cli.engine.breach_cost import BreachCostEstimator
-        BreachCostEstimator().display(findings=all_findings, project_id="cross-cloud")
+        BreachCostEstimator(chains, all_findings).display_report()
     if twin:
         from cli.engine.digital_twin import DigitalTwin
-        DigitalTwin().display_summary("cross-cloud", all_findings)
+        DigitalTwin(chains, all_findings, "cross-cloud").run_simulation()
     if simulate:
         from cli.engine.redblue_sim import RedBlueSim
-        RedBlueSim().run("cross-cloud", all_findings)
-    if evidence:
-        from cli.engine.evidence_generator import EvidenceGenerator
-        EvidenceGenerator(output).generate(all_findings, "cross-cloud")
-
+        RedBlueSim(chains, all_findings).run_simulation()
     if ai:
         from cli.ai.narrator import AttackNarrator
         AttackNarrator().generate_narrative(
@@ -744,11 +726,14 @@ def cross_scan(project, subscription, region, ai, economics, dna,
         wa.send_all_chain_alerts(chains)
         wa.send_scan_summary(all_findings, chains, "cross-cloud")
 
-    _save_report(all_findings, chains, risk_report,
-                 f"cross_{project}_aws_{subscription}", output)
+    _save_report(
+        all_findings, chains, risk_report,
+        f"cross_{project}_aws_{subscription}", output
+    )
+
 
 # ─────────────────────────────────────────────
-#  STANDALONE SPECIAL COMMANDS
+#  SPECIAL COMMANDS
 # ─────────────────────────────────────────────
 @cli.command()
 @click.option("--project", "-p", required=True, help="GCP Project ID")
@@ -757,11 +742,13 @@ def chat(project):
     from cli.engine.ai_chat import AISecurityChat
     AISecurityChat(project_id=project).start_chat()
 
+
 @cli.command()
 def train():
-    """🎓 Training Mode — learn cloud security topics"""
+    """🎓 Training Mode — learn cloud security topics with AI + quiz"""
     from cli.engine.training_mode import TrainingMode
     TrainingMode().start_training()
+
 
 @cli.command()
 @click.option("--project",  "-p", required=True, help="GCP Project ID")
@@ -771,243 +758,150 @@ def monitor(project, interval):
     from cli.engine.threat_intel import ThreatIntelFeed
     ThreatIntelFeed().monitor_continuous(project, interval)
 
+
 @cli.command()
 @click.option("--project", "-p", required=True, help="Project ID")
 @click.option("--cloud",   "-c", default="gcp", help="Cloud provider")
 def retest(project, cloud):
-    """🔄 Auto-retest after applying fixes"""
+    """🔄 Auto-retest — verify fixes with before/after comparison"""
     from cli.engine.auto_retest import AutoRetest
     AutoRetest(project, cloud).run_full_retest()
+
 
 @cli.command()
 @click.option("--path", "-p", default=".", help="Project path to scan")
 def supply(path):
-    """🌐 Supply chain security scan"""
+    """🌐 Supply chain security scan — secrets, packages, IaC"""
     from cli.engine.supply_chain import SupplyChainDetector
     SupplyChainDetector(path).run_full_scan()
 
+
 @cli.command("pr-review")
-@click.option("--owner",  "-o", required=True, help="GitHub owner/org name")
-@click.option("--repo",   "-r", required=True, help="Repository name")
-@click.option("--pr",     "-n", required=True, type=int, help="PR number")
-@click.option("--demo",         is_flag=True,  help="Run demo scan (no GitHub token needed)")
-def pr_review(owner, repo, pr, demo):
-    """🔍 GitHub PR security review"""
+@click.option("--repo", "-r", required=True, help="GitHub repo (owner/repo)")
+@click.option("--pr",   "-n", required=True, type=int, help="PR number")
+def pr_review(repo, pr):
+    """🔍 GitHub PR security review — auto-blocks dangerous PRs"""
     from cli.engine.github_pr_review import GitHubPRReviewer
-    reviewer = GitHubPRReviewer()
-    if demo:
-        reviewer.demo_scan()
-    else:
-        reviewer.review_pr(owner, repo, pr)
+    GitHubPRReviewer(repo).review_pr(pr)
+
+
+@cli.command("dark-web")
+@click.option("--domain", "-d", default="", help="Domain to check")
+@click.option("--emails", "-e", multiple=True, help="Emails to check")
+def dark_web(domain, emails):
+    """🌑 Dark Web Monitor — check if your assets are exposed"""
+    from cli.engine.darkweb_monitor import DarkWebMonitor
+    DarkWebMonitor().run_full_scan(domain=domain, emails=list(emails))
+
 
 @cli.command()
 @click.option("--project", "-p", required=True, help="Project ID")
-@click.option("--interval","-i", default=300,   help="Scan interval (seconds)")
-def watch(project, interval):
-    """👁  Watch GCP project continuously"""
-    from cli.scanner.live_watch import LiveWatcher
-    LiveWatcher(project, interval).run_watch()
+@click.option("--cloud",   "-c", default="gcp", help="Cloud provider")
+def twin(project, cloud):
+    """🪞 Digital Twin — simulate attacks on a virtual copy"""
+    from cli.engine.digital_twin import DigitalTwin
+    DigitalTwin([], [], project).run_simulation()
 
-# ── NEW standalone commands ────────────────────────────────────────────────────
+
 @cli.command()
-@click.option("--project",  "-p", required=True, help="Project ID")
-@click.option("--resource", "-r", default=None,  help="Specific resource to analyze")
-def blast(project, resource):
-    """💥 Blast Radius Calculator — domino effect of a breach"""
-    from cli.engine.blast_radius import BlastRadiusCalculator
-    BlastRadiusCalculator().display(
-        resource=resource or f"GCP Project: {project}",
-        resource_type="Storage Buckets",
-        findings=[],
-        project_id=project,
-    )
+@click.option("--project", "-p", required=True, help="GCP Project ID")
+def simulate(project):
+    """⚔️  Red vs Blue Team Simulator"""
+    from cli.engine.redblue_sim import RedBlueSim
+    RedBlueSim([], []).run_simulation()
 
-@cli.command("breach-cost")
-@click.option("--project",  "-p", required=True,    help="Project ID")
-@click.option("--records",  "-n", default=500000,   help="Estimated records at risk")
-@click.option("--data",     "-d", default="PII",
-    type=click.Choice(["PII","Financial","Healthcare","Generic"]),
-    help="Data type")
-@click.option("--industry", "-i", default="tech",   help="Industry sector")
-@click.option("--downtime", "-t", default=24,       help="Estimated downtime hours")
-def breach_cost_cmd(project, records, data, industry, downtime):
-    """💰 Breach Cost Estimator — financial impact in dollars"""
-    from cli.engine.breach_cost import BreachCostEstimator
-    BreachCostEstimator().display(
-        findings=[], records_at_risk=records,
-        data_type=data, industry=industry,
-        downtime_hours=downtime, project_id=project,
-    )
 
 @cli.command()
 @click.option("--project", "-p", required=True, help="Project ID")
 def timeline(project):
     """📈 Security Posture Timeline — progress over time"""
     from cli.engine.security_timeline import SecurityTimeline
-    SecurityTimeline().display(project)
+    SecurityTimeline([], []).display_timeline()
+
 
 @cli.command()
-@click.option("--project", "-p", required=True, help="Project ID")
-@click.option("--rounds",  "-n", default=4,     help="Number of attack rounds")
-def twin(project, rounds):
-    """🪞 Digital Twin — simulate attacks on a virtual copy"""
-    from cli.engine.digital_twin import DigitalTwin
-    dt = DigitalTwin()
-    dt.build_twin(project)
-    dt.run_simulation(project)
-    dt.display_summary(project)
-
-@cli.command()
-@click.option("--project", "-p", required=True, help="Project ID")
-@click.option("--rounds",  "-n", default=4,     help="Number of battle rounds")
-def simulate(project, rounds):
-    """⚔️  Red vs Blue Team Simulator"""
-    from cli.engine.redblue_sim import RedBlueSim
-    RedBlueSim().run(project, rounds=rounds)
-
-@cli.command("dark-web")
-@click.option("--domain",  "-d", required=True,  help="Company domain (e.g. myco.com)")
-@click.option("--project", "-p", default=None,   help="Project ID")
-@click.option("--emails",  "-e", multiple=True,  help="Emails to check")
-def dark_web(domain, project, emails):
-    """🌑 Dark Web Monitor — check if your assets are exposed"""
-    from cli.engine.darkweb_monitor import DarkWebMonitor
-    DarkWebMonitor().scan_company(
-        domain=domain,
-        emails=list(emails) or None,
-        project_id=project or domain,
-    )
-
-@cli.command()
-@click.option("--project", "-p", required=True, help="Project ID")
-@click.option("--topic",   "-t", default=None,  help="Specific security topic")
-def learn(project, topic):
-    """🎓 Training Mode with topic selection"""
-    from cli.engine.training_mode import TrainingMode
-    tm = TrainingMode()
-    if topic:
-        tm.start_topic(topic)
-    else:
-        tm.start_training()
-
-@cli.command()
-@click.option("--project", "-p", required=True, help="Project ID")
+@click.option("--project", "-p", default="", help="Project ID")
 def profile(project):
-    """🏆 Show your gamification profile and XP"""
-    from cli.engine.gamification import GamificationEngine
-    GamificationEngine().display_profile()
+    """🎮 Show your gamification profile and XP"""
+    from cli.engine.gamification import Gamification
+    Gamification([], []).display_profile()
+
 
 @cli.command()
-@click.option("--project",  "-p", required=True,  help="Project ID")
-@click.option("--question", "-q", default=None,   help="Security question in plain English")
-def ask(project, question):
+@click.option("--project", "-p", required=True, help="Project ID")
+def evidence(project):
+    """📋 Generate court-ready evidence report"""
+    from cli.engine.evidence_generator import EvidenceGenerator
+    EvidenceGenerator([], [], project).generate_report()
+
+
+@cli.command()
+@click.option("--project", "-p", required=True, help="Project ID")
+def geo(project):
+    """🗺️  Geo-Location Attack Tracker"""
+    from cli.engine.geo_tracker import GeoTracker
+    GeoTracker([]).display_geo_report()
+
+
+@cli.command()
+@click.argument("question", nargs=-1)
+@click.option("--project", "-p", default="", help="Project ID")
+def ask(question, project):
     """💬 Natural Language Scanner — ask in plain English"""
     from cli.engine.nlp_scan import NLPScanner
-    scanner = NLPScanner()
-    if question:
-        scanner.ask(question, project)
-    else:
-        scanner.interactive(project)
+    q = " ".join(question)
+    NLPScanner([], [], project).answer_question(q)
+
 
 @cli.command()
-@click.option("--project",  "-p", required=True,  help="Project ID")
-@click.option("--interval", "-i", default=30,     help="Refresh interval (seconds)")
-def geo(project, interval):
-    """🌍 Geo-Location Attack Tracker"""
-    from cli.engine.geo_tracker import GeoTracker
-    tracker = GeoTracker()
-    tracker.display_live_map(project)
+@click.option("--project",  "-p", required=True,        help="GCP/AWS Project ID")
+@click.option("--region",   "-r", default="us-east-1",  help="AWS Region")
+@click.option("--subscription", "-s", default="",       help="Azure Subscription")
+@click.option("--tenancy",  "-t", default="",           help="Oracle Tenancy ID")
+@click.option("--all-clouds",   is_flag=True,           help="Test all clouds")
+def auth_test(project, region, subscription, tenancy, all_clouds):
+    """🔓 Unauthenticated Access Tester — find public resources without credentials"""
+    from cli.engine.auth_tester import AuthTester
+    AuthTester().run_full_test(
+        project=project,
+        region=region,
+        subscription=subscription,
+        tenancy=tenancy,
+        all_clouds=all_clouds
+    )
 
-@cli.command()
-@click.option("--project", "-p", required=True,  help="Project ID")
-@click.option("--output",  "-o", default="reports", help="Output directory")
-def evidence(project, output):
-    """📸 Generate court-ready evidence report"""
-    from cli.engine.evidence_generator import EvidenceGenerator
-    EvidenceGenerator(output).generate([], project)
 
-# ─────────────────────────────────────────────
-#  WEB DASHBOARD
-# ─────────────────────────────────────────────
 @cli.command()
 @click.option("--project",  "-p", required=True, help="GCP Project ID")
-@click.option("--live",           is_flag=True,  help="Enable live refresh mode")
-@click.option("--interval", "-i", default=300,   help="Refresh interval in seconds")
-def dashboard(project, live, interval):
-    """🖥️  Launch live security dashboard in browser"""
-    from cli.engine.web_dashboard import WebDashboard
-    WebDashboard(project).launch(live=live, interval=interval)
+@click.option("--interval", "-i", default=300,   help="Scan interval (seconds)")
+def watch(project, interval):
+    """👁  Watch GCP project continuously"""
+    from cli.scanner.live_watch import LiveWatcher
+    LiveWatcher(project, interval).run_watch()
 
-# ─────────────────────────────────────────────
-#  AUTH TEST — Unauthenticated Access Tester
-# ─────────────────────────────────────────────
-@cli.command("auth-test")
-@click.option("--project",      "-p", default=None, help="GCP Project ID")
-@click.option("--region",       "-r", default="us-east-1", help="AWS Region")
-@click.option("--subscription", "-s", default=None, help="Azure Subscription ID")
-@click.option("--tenancy",      "-t", default=None, help="Oracle Tenancy ID")
-@click.option("--account-id",   "-a", default=None, help="AWS Account ID")
-@click.option("--all-clouds",         is_flag=True, help="Test all configured clouds")
-def auth_test(project, region, subscription, tenancy, account_id, all_clouds):
-    """🔓 Unauthenticated Access Tester — find resources exposed WITHOUT credentials
 
-    \b
-    Tests across all clouds:
-      GCP   — Public buckets, Cloud Functions, Firebase, metadata server
-      AWS   — Public S3, EC2 metadata, Lambda URLs, Cognito misconfig
-      Azure — Public Blob, App Services, Functions, Key Vault
-      Oracle — Public Object Storage, API Gateway, Identity API
-    """
-    from cli.engine.auth_tester import MultiCloudAuthTester
+@cli.command()
+def blast():
+    """💥 Blast Radius Calculator — domino effect of a breach"""
+    console.print("\n  [bold red]Run with scan command:[/bold red]")
+    console.print("  skullmap scan --project my-project --blast-radius\n")
 
-    tester = MultiCloudAuthTester()
-    ran    = False
 
-    if project or all_clouds:
-        if project:
-            tester.run_gcp(project)
-            ran = True
+@cli.command("breach-cost")
+def breach_cost_cmd():
+    """💰 Breach Cost Estimator — financial impact in dollars"""
+    console.print("\n  [bold red]Run with scan command:[/bold red]")
+    console.print("  skullmap scan --project my-project --breach-cost\n")
 
-    if all_clouds or (not project and not subscription and not tenancy):
-        from cli.config import config
-        if config.AWS_ACCESS_KEY_ID or all_clouds:
-            tester.run_aws(region, account_id)
-            ran = True
-        if config.AZURE_SUBSCRIPTION_ID and (all_clouds or subscription):
-            tester.run_azure(subscription or config.AZURE_SUBSCRIPTION_ID)
-            ran = True
-        if config.ORACLE_TENANCY_ID and (all_clouds or tenancy):
-            tester.run_oracle(tenancy or config.ORACLE_TENANCY_ID)
-            ran = True
-    else:
-        if subscription:
-            tester.run_azure(subscription)
-            ran = True
-        if tenancy:
-            tester.run_oracle(tenancy)
-            ran = True
-        if region and not project and not subscription and not tenancy:
-            tester.run_aws(region, account_id)
-            ran = True
 
-    if not ran:
-        console.print(
-            "  ⚠  Provide at least one of: --project / --region / --subscription / --tenancy / --all-clouds",
-            style="bold yellow"
-        )
-        return
-
-    tester.display_summary()
-
-# ─────────────────────────────────────────────
-#  VERSION
-# ─────────────────────────────────────────────
 @cli.command()
 def version():
     """📌 Show SkullMap version"""
-    console.print("  💀 SkullMap v2.0.0",                               style="bold red")
-    console.print("  Multi-Cloud Attack Chain Intelligence",             style="bold red")
-    console.print("  GCP | AWS | Azure | Oracle | K8s | Cross-Cloud\n", style="bold red")
+    console.print("  💀 SkullMap v2.0.0",                              style="bold red")
+    console.print("  Multi-Cloud Attack Chain Intelligence",            style="bold red")
+    console.print("  GCP | AWS | Azure | Oracle | K8s | Cross-Cloud",  style="bold red")
+    console.print("  pip install skullmap\n",                           style="bold red")
+
 
 # ─────────────────────────────────────────────
 #  HELPERS
@@ -1033,6 +927,7 @@ def _save_report(findings, chains, risk_report, project, output):
         json.dump(report, f, indent=2)
 
     console.print(f"\n  ✓ Report saved: {filename}\n", style="bold green")
+
 
 if __name__ == "__main__":
     cli()
