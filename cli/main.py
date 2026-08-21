@@ -939,6 +939,67 @@ def dashboard(project, live, interval):
     WebDashboard(project).launch(live=live, interval=interval)
 
 # ─────────────────────────────────────────────
+#  AUTH TEST — Unauthenticated Access Tester
+# ─────────────────────────────────────────────
+@cli.command("auth-test")
+@click.option("--project",      "-p", default=None, help="GCP Project ID")
+@click.option("--region",       "-r", default="us-east-1", help="AWS Region")
+@click.option("--subscription", "-s", default=None, help="Azure Subscription ID")
+@click.option("--tenancy",      "-t", default=None, help="Oracle Tenancy ID")
+@click.option("--account-id",   "-a", default=None, help="AWS Account ID")
+@click.option("--all-clouds",         is_flag=True, help="Test all configured clouds")
+def auth_test(project, region, subscription, tenancy, account_id, all_clouds):
+    """🔓 Unauthenticated Access Tester — find resources exposed WITHOUT credentials
+
+    \b
+    Tests across all clouds:
+      GCP   — Public buckets, Cloud Functions, Firebase, metadata server
+      AWS   — Public S3, EC2 metadata, Lambda URLs, Cognito misconfig
+      Azure — Public Blob, App Services, Functions, Key Vault
+      Oracle — Public Object Storage, API Gateway, Identity API
+    """
+    from cli.engine.auth_tester import MultiCloudAuthTester
+
+    tester = MultiCloudAuthTester()
+    ran    = False
+
+    if project or all_clouds:
+        if project:
+            tester.run_gcp(project)
+            ran = True
+
+    if all_clouds or (not project and not subscription and not tenancy):
+        from cli.config import config
+        if config.AWS_ACCESS_KEY_ID or all_clouds:
+            tester.run_aws(region, account_id)
+            ran = True
+        if config.AZURE_SUBSCRIPTION_ID and (all_clouds or subscription):
+            tester.run_azure(subscription or config.AZURE_SUBSCRIPTION_ID)
+            ran = True
+        if config.ORACLE_TENANCY_ID and (all_clouds or tenancy):
+            tester.run_oracle(tenancy or config.ORACLE_TENANCY_ID)
+            ran = True
+    else:
+        if subscription:
+            tester.run_azure(subscription)
+            ran = True
+        if tenancy:
+            tester.run_oracle(tenancy)
+            ran = True
+        if region and not project and not subscription and not tenancy:
+            tester.run_aws(region, account_id)
+            ran = True
+
+    if not ran:
+        console.print(
+            "  ⚠  Provide at least one of: --project / --region / --subscription / --tenancy / --all-clouds",
+            style="bold yellow"
+        )
+        return
+
+    tester.display_summary()
+
+# ─────────────────────────────────────────────
 #  VERSION
 # ─────────────────────────────────────────────
 @cli.command()
