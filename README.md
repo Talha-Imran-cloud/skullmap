@@ -20,7 +20,7 @@
 [![License](https://img.shields.io/badge/License-MIT-red?style=flat-square)](LICENSE)
 [![Clouds](https://img.shields.io/badge/Clouds-GCP%20%7C%20AWS%20%7C%20Azure%20%7C%20Oracle-red?style=flat-square)](https://github.com/Talha-Imran-cloud/skullmap)
 [![AI](https://img.shields.io/badge/AI-Gemini-red?style=flat-square&logo=google)](https://ai.google.dev)
-[![Features](https://img.shields.io/badge/Features-48+-red?style=flat-square)](https://github.com/Talha-Imran-cloud/skullmap)
+[![Features](https://img.shields.io/badge/Features-50+-red?style=flat-square)](https://github.com/Talha-Imran-cloud/skullmap)
 
 > **"See the full attack chain before the attacker does — across every cloud."**
 
@@ -74,7 +74,7 @@ python -m cli.main dashboard --port 8080
 
 ## 🔥 What is SkullMap?
 
-SkullMap is the world's first **Multi-Cloud Attack Chain Intelligence Tool** with **48+ unique features** that:
+SkullMap is the world's first **Multi-Cloud Attack Chain Intelligence Tool** with **50+ unique features** that:
 
 - 🔗 **Discovers attack chains** — not just individual misconfigurations
 - 🧠 **AI-powered narratives** — tells the full attacker story in human language
@@ -87,7 +87,7 @@ SkullMap is the world's first **Multi-Cloud Attack Chain Intelligence Tool** wit
 - 🪞 **Digital Twin** — simulate attacks on virtual copy, real infra untouched
 - ⚔️ **Red vs Blue Simulator** — live battle simulation on your infra
 
-**No other tool combines all 48 features in one place.**
+**No other tool combines all 50 features in one place.**
 
 ---
 
@@ -104,7 +104,7 @@ SkullMap is the world's first **Multi-Cloud Attack Chain Intelligence Tool** wit
 
 ---
 
-## 💀 All 48 Features + Commands
+## 💀 All 50 Features + Commands
 
 ### 🔗 Core Engine — 5 Features
 
@@ -582,3 +582,68 @@ MIT License — Free to use, modify, and distribute.
 [![PyPI](https://img.shields.io/badge/PyPI-talha__imran01-red?style=flat-square&logo=pypi)](https://pypi.org/user/talha_imran01)
 
 </div>
+
+---
+
+## 🔓 Feature #49 & #50 — Unauthenticated Access Tester
+
+### What it does:
+Checks cloud resources accessible **WITHOUT any credentials** — finds exposed APIs, public buckets, unauthenticated endpoints before attackers do!
+
+| # | Feature | Cloud | What it checks |
+|---|---------|-------|---------------|
+| 49 | **GCP Auth Tester** | GCP | Public buckets, unauthenticated APIs, Cloud Functions, Cloud Run, Firebase DB, Metadata server, Exposed service account keys |
+| 50 | **AWS Auth Tester** | AWS | Public S3 buckets, EC2 metadata, API Gateway, Cognito misconfig, Public Lambda URLs, Exposed env variables |
+
+### Commands:
+
+```bash
+# GCP unauthenticated access test
+python -m cli.main auth-test --project my-gcp-project
+
+# AWS unauthenticated access test
+python -m cli.main auth-test --region us-east-1
+
+# Azure unauthenticated access test
+python -m cli.main auth-test --subscription my-azure-sub
+
+# Oracle unauthenticated access test
+python -m cli.main auth-test --tenancy my-tenancy-id
+
+# ALL clouds at once
+python -m cli.main auth-test \
+  --project my-gcp-project \
+  --region us-east-1 \
+  --subscription my-azure-sub \
+  --tenancy my-tenancy-id \
+  --all-clouds
+```
+
+### What gets tested:
+
+**GCP:**
+- 🪣 Public GCS buckets — no auth required
+- 🔌 Unauthenticated Cloud APIs
+- ⚡ Cloud Functions — public invoke
+- 🏃 Cloud Run — unauthenticated endpoints
+- 🔥 Firebase DB — open read/write
+- 🖥️ Metadata server — SSRF detection
+- 🔑 Exposed service account keys
+
+**AWS:**
+- 🪣 Public S3 buckets — no sign required
+- 🖥️ EC2 metadata — IMDSv1 exposure
+- 🚪 API Gateway — public endpoints
+- 👤 Cognito misconfiguration
+- ⚡ Public Lambda URLs
+- 🔐 Exposed environment variables
+
+**Azure:**
+- 📦 Public Blob storage
+- 🔌 Unauthenticated REST APIs
+- 🗝️ Exposed connection strings
+
+**Oracle:**
+- 🪣 Public Object Storage buckets
+- 🔌 Unauthenticated OCI APIs
+
