@@ -5,7 +5,7 @@ with open("README.md", "r", encoding="utf-8") as f:
 
 setup(
     name="skullmap",
-    version="2.0.1",
+    version="2.0.2",
     author="Talha Imran",
     author_email="talhaimran20008@gmail.com",
     description="Multi-Cloud Attack Chain Intelligence Tool — See the full attack before the attacker does",

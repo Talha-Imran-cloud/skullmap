@@ -25,27 +25,23 @@ def print_banner():
         r"                                     |_|    ",
     ]
 
-    inner_w = 54
-    top    = "+" + "-" * inner_w + "+"
-    bottom = "+" + "-" * inner_w + "+"
+    line1 = "SKULLMAP v2.0.0  |  Multi-Cloud Attack Chain Intelligence"
+    line2 = "GCP . AWS . Azure . Oracle . K8s . Cross-Cloud  |  pip install skullmap"
+
+    inner_w = max(len(line1), len(line2)) + 4
+    top     = "+" + "-" * inner_w + "+"
+    bottom  = "+" + "-" * inner_w + "+"
 
     def boxed(text):
         return "|" + text.center(inner_w) + "|"
-
-    lines = [
-        boxed("SKULLMAP v2.0.0"),
-        boxed("Multi-Cloud Attack Chain Intelligence"),
-        boxed("GCP . AWS . Azure . Oracle . K8s . Cross-Cloud"),
-        boxed("pip install skullmap"),
-    ]
 
     print("")
     for line in skull:
         print(f"{BOLD}{RED}{line}{RESET}")
     print("")
     print(f"  {RED}{top}{RESET}")
-    for line in lines:
-        print(f"  {BOLD}{RED}{line}{RESET}")
+    print(f"  {BOLD}{RED}{boxed(line1)}{RESET}")
+    print(f"  {RED}{boxed(line2)}{RESET}")
     print(f"  {RED}{bottom}{RESET}")
     print("")
 
