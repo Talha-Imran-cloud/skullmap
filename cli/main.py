@@ -29,11 +29,11 @@ def print_banner():
     line2 = "GCP . AWS . Azure . Oracle . K8s . Cross-Cloud  |  pip install skullmap"
 
     inner_w = max(len(line1), len(line2)) + 4
-    top     = "+" + "-" * inner_w + "+"
-    bottom  = "+" + "-" * inner_w + "+"
+    top     = "\u2554" + "\u2550" * inner_w + "\u2557"
+    bottom  = "\u255a" + "\u2550" * inner_w + "\u255d"
 
     def boxed(text):
-        return "|" + text.center(inner_w) + "|"
+        return "\u2551" + text.center(inner_w) + "\u2551"
 
     print("")
     for line in skull:
