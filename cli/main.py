@@ -25,8 +25,8 @@ def print_banner():
         r"                                     |_|    ",
     ]
 
-    line1 = "SKULLMAP v2.0.0  |  Multi-Cloud Attack Chain Intelligence"
-    line2 = "GCP . AWS . Azure . Oracle . K8s . Cross-Cloud  |  pip install skullmap"
+    line1 = "SKULLMAP v2.0.3  |  Multi-Cloud Attack Chain Intelligence"
+    line2 = "GCP . AWS . Azure . Oracle . K8s . Cross-Cloud"
 
     inner_w = max(len(line1), len(line2)) + 4
     top     = "\u2554" + "\u2550" * inner_w + "\u2557"
@@ -913,7 +913,7 @@ def dashboard(project, live, interval):
 @cli.command()
 def version():
     """📌 Show SkullMap version"""
-    console.print("  SkullMap v2.0.0 — 50+ features across 6 clouds\n", style="bold red")
+    console.print("  SkullMap v2.0.3 — 50+ features across 6 clouds\n", style="bold red")
 
 
 # ─────────────────────────────────────────────
