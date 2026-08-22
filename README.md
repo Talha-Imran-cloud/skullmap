@@ -11,7 +11,7 @@
                                      |_|    
 ```
 
-# SkullMap v2.0.0
+# SkullMap v2.0.3
 
 ### Multi-Cloud Attack Chain Intelligence Tool
 
@@ -49,26 +49,20 @@ pip install -r requirements.txt
 ## 🖥️ Live Web Dashboard
 
 ```bash
-# Start the web dashboard
-python -m cli.main dashboard
+# Run a real scan and open the results as a live HTML dashboard in your browser
+skullmap dashboard --project my-gcp-project
 
-# Or with custom port
-python -m cli.main dashboard --port 8080
-
-# Dashboard opens at: http://localhost:5000
+# Auto-refresh dashboard every 5 minutes (keeps re-scanning)
+skullmap dashboard --project my-gcp-project --live --interval 300
 ```
 
-**Dashboard Features:**
-- 📊 Real-time security overview
-- 🔗 Active attack chains visualization
-- 🔍 Recent findings table
-- 💥 Blast radius calculator
-- 💰 Breach cost estimator
-- 🗺️ Geo attack tracker
-- 📈 Security timeline
-- ⚔️ Red vs Blue simulation
-- 🪞 Digital twin simulator
-- 🌑 Dark web monitor
+**Dashboard shows:**
+- 📊 Risk score, critical/high findings, attack chain count
+- 🔗 Active attack chains with full paths
+- 🔍 Recent findings table with severity
+- 💰 Live breach cost estimate
+- 🔐 Zero Trust score
+- 🕐 Auto-updating timestamp — no server setup, opens straight from `reports/`
 
 ---
 
@@ -117,9 +111,9 @@ SkullMap is the world's first **Multi-Cloud Attack Chain Intelligence Tool** wit
 | 5 | **Smart Fix / Max Disruption** | `--optimize` | One fix that breaks maximum chains |
 
 ```bash
-python -m cli.main scan --project my-gcp-project
-python -m cli.main scan --project my-gcp-project --dna
-python -m cli.main scan --project my-gcp-project --optimize
+skullmap scan --project my-gcp-project
+skullmap scan --project my-gcp-project --dna
+skullmap scan --project my-gcp-project --optimize
 ```
 
 ---
@@ -136,14 +130,14 @@ python -m cli.main scan --project my-gcp-project --optimize
 | 11 | **NLP Natural Language Scan** | `--nlp` | Ask security questions in plain English |
 
 ```bash
-python -m cli.main scan --project my-gcp-project --ai
-python -m cli.main scan --project my-gcp-project --ai --persona apt
-python -m cli.main scan --project my-gcp-project --ai --persona ransomware
-python -m cli.main scan --project my-gcp-project --ai --persona script_kiddie
-python -m cli.main scan --project my-gcp-project --predict
-python -m cli.main scan --project my-gcp-project --brain
-python -m cli.main chat --project my-gcp-project
-python -m cli.main scan --project my-gcp-project --nlp
+skullmap scan --project my-gcp-project --ai
+skullmap scan --project my-gcp-project --ai --persona apt
+skullmap scan --project my-gcp-project --ai --persona ransomware
+skullmap scan --project my-gcp-project --ai --persona script_kiddie
+skullmap scan --project my-gcp-project --predict
+skullmap scan --project my-gcp-project --brain
+skullmap chat --project my-gcp-project
+skullmap scan --project my-gcp-project --nlp
 ```
 
 ---
@@ -164,16 +158,16 @@ python -m cli.main scan --project my-gcp-project --nlp
 | 21 | **GitHub PR Auto Review** | `pr-review` | Auto security scan — blocks dangerous PRs |
 
 ```bash
-python -m cli.main scan --project my-gcp-project --blast-radius
-python -m cli.main scan --project my-gcp-project --breach-cost
-python -m cli.main scan --project my-gcp-project --timeline
-python -m cli.main scan --project my-gcp-project --twin
-python -m cli.main scan --project my-gcp-project --simulate
-python -m cli.main dark-web --domain mycompany.com --emails admin@mycompany.com
-python -m cli.main scan --project my-gcp-project --gamify
-python -m cli.main scan --project my-gcp-project --geo
-python -m cli.main scan --project my-gcp-project --evidence
-python -m cli.main pr-review --repo owner/repo --pr 42
+skullmap scan --project my-gcp-project --blast-radius
+skullmap scan --project my-gcp-project --breach-cost
+skullmap scan --project my-gcp-project --timeline
+skullmap scan --project my-gcp-project --twin
+skullmap scan --project my-gcp-project --simulate
+skullmap dark-web --domain mycompany.com --emails admin@mycompany.com
+skullmap scan --project my-gcp-project --gamify
+skullmap scan --project my-gcp-project --geo
+skullmap scan --project my-gcp-project --evidence
+skullmap pr-review --repo owner/repo --pr 42
 ```
 
 ---
@@ -189,13 +183,13 @@ python -m cli.main pr-review --repo owner/repo --pr 42
 | 26 | **Compliance Blast Radius** | `--blast-radius` | SOC2, ISO27001, GDPR, PCI DSS status |
 
 ```bash
-python -m cli.main scan --project my-gcp-project --economics
-python -m cli.main scan --project my-gcp-project --executive
-python -m cli.main scan --project my-gcp-project --benchmark --industry fintech
-python -m cli.main scan --project my-gcp-project --benchmark --industry healthcare
-python -m cli.main scan --project my-gcp-project --benchmark --industry saas
-python -m cli.main scan --project my-gcp-project --bounty --target "company-name"
-python -m cli.main scan --project my-gcp-project --blast-radius
+skullmap scan --project my-gcp-project --economics
+skullmap scan --project my-gcp-project --executive
+skullmap scan --project my-gcp-project --benchmark --industry fintech
+skullmap scan --project my-gcp-project --benchmark --industry healthcare
+skullmap scan --project my-gcp-project --benchmark --industry saas
+skullmap scan --project my-gcp-project --bounty --target "company-name"
+skullmap scan --project my-gcp-project --blast-radius
 ```
 
 ---
@@ -211,12 +205,12 @@ python -m cli.main scan --project my-gcp-project --blast-radius
 | 31 | **Attack Replay Timeline** | `--replay` | Cinematic timeline — minute by minute |
 
 ```bash
-python -m cli.main scan --project my-gcp-project --zero-trust
-python -m cli.main scan --project my-gcp-project --darkweb --emails admin@company.com
-python -m cli.main scan --project my-gcp-project --supply-chain
-python -m cli.main supply --path ./my-project
-python -m cli.main scan --project my-gcp-project --heatmap
-python -m cli.main scan --project my-gcp-project --replay
+skullmap scan --project my-gcp-project --zero-trust
+skullmap scan --project my-gcp-project --darkweb --emails admin@company.com
+skullmap scan --project my-gcp-project --supply-chain
+skullmap supply --path ./my-project
+skullmap scan --project my-gcp-project --heatmap
+skullmap scan --project my-gcp-project --replay
 ```
 
 ---
@@ -233,13 +227,13 @@ python -m cli.main scan --project my-gcp-project --replay
 | 37 | **WhatsApp Alerts** | `--whatsapp` | Twilio WhatsApp alerts |
 
 ```bash
-python -m cli.main watch --project my-gcp-project --interval 300
-python -m cli.main monitor --project my-gcp-project --interval 60
-python -m cli.main scan --project my-gcp-project --slack
-python -m cli.main scan --project my-gcp-project --teams
-python -m cli.main scan --project my-gcp-project --telegram
-python -m cli.main scan --project my-gcp-project --whatsapp
-python -m cli.main scan --project my-gcp-project --slack --teams --telegram --whatsapp
+skullmap watch --project my-gcp-project --interval 300
+skullmap monitor --project my-gcp-project --interval 60
+skullmap scan --project my-gcp-project --slack
+skullmap scan --project my-gcp-project --teams
+skullmap scan --project my-gcp-project --telegram
+skullmap scan --project my-gcp-project --whatsapp
+skullmap scan --project my-gcp-project --slack --teams --telegram --whatsapp
 ```
 
 ---
@@ -256,13 +250,13 @@ python -m cli.main scan --project my-gcp-project --slack --teams --telegram --wh
 | 43 | **Cross-Cloud Scanner** | `cross-scan` | GCP + AWS + Azure combined chains |
 
 ```bash
-python -m cli.main scan --project my-gcp-project-id
-python -m cli.main aws-scan --region us-east-1
-python -m cli.main aws-scan --region eu-west-1 --profile my-profile
-python -m cli.main azure-scan --subscription my-subscription-id
-python -m cli.main oracle-scan --tenancy my-tenancy-id --region us-ashburn-1
-python -m cli.main scan --project my-gcp-project --k8s
-python -m cli.main cross-scan \
+skullmap scan --project my-gcp-project-id
+skullmap aws-scan --region us-east-1
+skullmap aws-scan --region eu-west-1 --profile my-profile
+skullmap azure-scan --subscription my-subscription-id
+skullmap oracle-scan --tenancy my-tenancy-id --region us-ashburn-1
+skullmap scan --project my-gcp-project --k8s
+skullmap cross-scan \
   --project my-gcp-project \
   --subscription my-azure-sub \
   --region us-east-1
@@ -281,11 +275,11 @@ python -m cli.main cross-scan \
 | 48 | **Attacker Economics ROI** | `--economics` | $ ROI per minute for attacker |
 
 ```bash
-python -m cli.main retest --project my-gcp-project --cloud gcp
-python -m cli.main retest --project my-aws --cloud aws
-python -m cli.main train
-python -m cli.main watch --project my-gcp-project --interval 300
-python -m cli.main scan --project my-gcp-project --economics
+skullmap retest --project my-gcp-project --cloud gcp
+skullmap retest --project my-aws --cloud aws
+skullmap train
+skullmap watch --project my-gcp-project --interval 300
+skullmap scan --project my-gcp-project --economics
 ```
 
 ---
@@ -293,7 +287,7 @@ python -m cli.main scan --project my-gcp-project --economics
 ## 📖 Complete Command Reference
 
 ```bash
-python -m cli.main --help
+skullmap --help
 
 Commands:
   scan          💀 Scan GCP project for attack chains
@@ -301,21 +295,31 @@ Commands:
   azure-scan    🔵 Scan Azure subscription for attack chains
   oracle-scan   🟠 Scan Oracle Cloud for attack chains
   cross-scan    🔴 Cross-cloud scan — GCP + AWS + Azure
-  dashboard     🖥️  Start live web dashboard
+  auth-test     🔓 Unauthenticated access tester — all clouds
+  dashboard     🖥️  Live web dashboard from a real scan
   watch         👁  Watch GCP project continuously
   monitor       📡 Live threat intelligence monitoring
   chat          🤖 AI security chat
+  ask           💬 Natural language scanner
   train         🎓 Security training mode
   retest        🔄 Auto-retest after applying fixes
   supply        🌐 Supply chain security scan
   pr-review     🔍 GitHub PR security review
   dark-web      🌑 Dark web asset monitor
+  twin          🪞 Digital twin simulator
+  simulate      ⚔️  Red vs Blue team simulator
+  timeline      📈 Security posture timeline
+  profile       🎮 Gamification profile and XP
+  evidence      📋 Court-ready evidence report
+  geo           🗺️  Geo-location attack tracker
+  blast         💥 Blast radius calculator info
+  breach-cost   💰 Breach cost estimator info
   version       📌 Show version
 ```
 
 ### Full `scan` Options
 ```bash
-python -m cli.main scan --project PROJECT_ID [OPTIONS]
+skullmap scan --project PROJECT_ID [OPTIONS]
 
 # ── Cloud Options ──────────────────────────────
   -p, --project TEXT          GCP Project ID [required]
@@ -373,31 +377,76 @@ python -m cli.main scan --project PROJECT_ID [OPTIONS]
 
 ---
 
+## 🔓 Unauthenticated Access Tester — 2 Features
+
+**The only tool that tests your cloud from an attacker's perspective — NO credentials needed.**
+
+| # | Feature | Command | Description |
+|---|---------|---------|-------------|
+| 49 | **Multi-Cloud Auth Tester** | `auth-test` | Public buckets, unauth APIs, Firebase, metadata, S3, Cognito, Azure Blob, OCI |
+| 50 | **Live Web Dashboard** | `dashboard` | Real scan results in browser — Risk score, chains, breach cost live |
+
+```bash
+# GCP — public buckets, Cloud Functions, Firebase, metadata server
+skullmap auth-test --project my-gcp-project
+
+# AWS — public S3, EC2 metadata, Lambda URLs, Cognito misconfig
+skullmap auth-test --region us-east-1
+
+# Azure — public Blob storage, App Services, Key Vault
+skullmap auth-test --subscription my-azure-subscription-id
+
+# Oracle — public Object Storage, API Gateway, Identity API
+skullmap auth-test --tenancy my-oracle-tenancy-id
+
+# ALL clouds at once — full unauthenticated sweep
+skullmap auth-test --project my-gcp --region us-east-1 \
+  --subscription my-azure-sub --tenancy my-oracle-tenancy --all-clouds
+
+# Live Web Dashboard — real scan → browser
+skullmap dashboard --project my-gcp-project
+
+# Live Dashboard with auto-refresh every 5 minutes
+skullmap dashboard --project my-gcp-project --live --interval 300
+```
+
+**What Auth Tester checks:**
+- 🪣 Public cloud storage buckets (GCS, S3, Azure Blob, OCI)
+- ⚡ Unauthenticated Cloud Functions / Lambda / Azure Functions
+- 🔥 Firebase Realtime Database open access
+- 🖥️ Cloud metadata servers (SSRF risk)
+- 🔑 Exposed service account key files
+- 🆔 Cognito self-registration misconfig
+- 🔐 Key Vault / Secrets exposure
+- 📁 Exposed .env / credentials files in public storage
+
+---
+
 ## 💡 Power User Examples
 
 ```bash
 # Full GCP scan — all features
-python -m cli.main scan --project my-gcp-project \
+skullmap scan --project my-gcp-project \
   --ai --predict --brain --economics --dna \
   --executive --zero-trust --heatmap --replay \
   --blast-radius --breach-cost --evidence \
   --slack --telegram
 
 # Bug bounty mode
-python -m cli.main scan --project my-gcp-project \
+skullmap scan --project my-gcp-project \
   --bounty --target "company-name" --dna --evidence
 
 # APT simulation
-python -m cli.main scan --project my-gcp-project \
+skullmap scan --project my-gcp-project \
   --ai --persona apt --brain --replay --twin
 
 # Full AWS scan
-python -m cli.main aws-scan --region us-east-1 \
+skullmap aws-scan --region us-east-1 \
   --ai --economics --zero-trust --heatmap \
   --benchmark --industry fintech
 
 # Cross-cloud everything
-python -m cli.main cross-scan \
+skullmap cross-scan \
   --project my-gcp \
   --subscription my-azure-sub \
   --region us-east-1 \
@@ -406,27 +455,27 @@ python -m cli.main cross-scan \
   --slack --telegram
 
 # Live web dashboard
-python -m cli.main dashboard
+skullmap dashboard
 
 # Digital twin + Red vs Blue
-python -m cli.main scan --project my-gcp-project --twin --simulate
+skullmap scan --project my-gcp-project --twin --simulate
 
 # Dark web + supply chain
-python -m cli.main scan --project my-gcp-project \
+skullmap scan --project my-gcp-project \
   --darkweb --emails admin@company.com \
   --supply-chain --evidence
 
 # Security training
-python -m cli.main train
+skullmap train
 
 # AI chat
-python -m cli.main chat --project my-gcp-project
+skullmap chat --project my-gcp-project
 
 # Live threat monitoring
-python -m cli.main monitor --project my-gcp-project --interval 60
+skullmap monitor --project my-gcp-project --interval 60
 
 # Industry benchmark
-python -m cli.main scan --project my-gcp-project \
+skullmap scan --project my-gcp-project \
   --benchmark --industry fintech
 ```
 
@@ -572,9 +621,8 @@ MIT License — Free to use, modify, and distribute.
 
 **💀 SkullMap — See the full attack chain before the attacker does**
 
----
-
-**Talha Imran** — SOC Analyst | Cloud Security | Pentesting
+Made with 🖤 by **Talha Imran**
+SOC Analyst | Cloud Security | Pentesting
 
 [![Website](https://img.shields.io/badge/Website-cloudsentrix.netlify.app-red?style=flat-square)](https://cloudsentrix.netlify.app)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-Talha%20Imran-blue?style=flat-square&logo=linkedin)](https://www.linkedin.com/in/talha-imran-583a44420)
@@ -582,68 +630,3 @@ MIT License — Free to use, modify, and distribute.
 [![PyPI](https://img.shields.io/badge/PyPI-talha__imran01-red?style=flat-square&logo=pypi)](https://pypi.org/user/talha_imran01)
 
 </div>
-
----
-
-## 🔓 Feature #49 & #50 — Unauthenticated Access Tester
-
-### What it does:
-Checks cloud resources accessible **WITHOUT any credentials** — finds exposed APIs, public buckets, unauthenticated endpoints before attackers do!
-
-| # | Feature | Cloud | What it checks |
-|---|---------|-------|---------------|
-| 49 | **GCP Auth Tester** | GCP | Public buckets, unauthenticated APIs, Cloud Functions, Cloud Run, Firebase DB, Metadata server, Exposed service account keys |
-| 50 | **AWS Auth Tester** | AWS | Public S3 buckets, EC2 metadata, API Gateway, Cognito misconfig, Public Lambda URLs, Exposed env variables |
-
-### Commands:
-
-```bash
-# GCP unauthenticated access test
-python -m cli.main auth-test --project my-gcp-project
-
-# AWS unauthenticated access test
-python -m cli.main auth-test --region us-east-1
-
-# Azure unauthenticated access test
-python -m cli.main auth-test --subscription my-azure-sub
-
-# Oracle unauthenticated access test
-python -m cli.main auth-test --tenancy my-tenancy-id
-
-# ALL clouds at once
-python -m cli.main auth-test \
-  --project my-gcp-project \
-  --region us-east-1 \
-  --subscription my-azure-sub \
-  --tenancy my-tenancy-id \
-  --all-clouds
-```
-
-### What gets tested:
-
-**GCP:**
-- 🪣 Public GCS buckets — no auth required
-- 🔌 Unauthenticated Cloud APIs
-- ⚡ Cloud Functions — public invoke
-- 🏃 Cloud Run — unauthenticated endpoints
-- 🔥 Firebase DB — open read/write
-- 🖥️ Metadata server — SSRF detection
-- 🔑 Exposed service account keys
-
-**AWS:**
-- 🪣 Public S3 buckets — no sign required
-- 🖥️ EC2 metadata — IMDSv1 exposure
-- 🚪 API Gateway — public endpoints
-- 👤 Cognito misconfiguration
-- ⚡ Public Lambda URLs
-- 🔐 Exposed environment variables
-
-**Azure:**
-- 📦 Public Blob storage
-- 🔌 Unauthenticated REST APIs
-- 🗝️ Exposed connection strings
-
-**Oracle:**
-- 🪣 Public Object Storage buckets
-- 🔌 Unauthenticated OCI APIs
-
