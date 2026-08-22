@@ -18,8 +18,16 @@ azure-mgmt-network==25.1.0
 azure-mgmt-keyvault==10.3.0
 azure-mgmt-resource==23.0.1
 
+# ── Oracle Cloud ──────────────────────────────────
+oci==2.112.0
+
+# ── GitHub PR Review ──────────────────────────────
+PyGithub==2.1.1
+
+# ── WhatsApp (Twilio) ─────────────────────────────
+twilio==8.10.0
+
 # ── AI ────────────────────────────────────────────
-anthropic==0.25.0
 google-generativeai==0.5.4
 
 # ── CLI / UI ──────────────────────────────────────

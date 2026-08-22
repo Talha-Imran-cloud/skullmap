@@ -10,7 +10,7 @@ def print_banner():
     BOLD  = "\033[1m"
     RESET = "\033[0m"
 
-    # Enable UTF-8 on Windows
+    # Enable proper UTF-8/ANSI rendering on Windows CMD
     if sys.platform == "win32":
         os.system("chcp 65001 > nul 2>&1")
 
@@ -25,18 +25,28 @@ def print_banner():
         r"                                     |_|    ",
     ]
 
-    box_width = 56
-    hr = "=" * box_width
+    inner_w = 54
+    top    = "+" + "-" * inner_w + "+"
+    bottom = "+" + "-" * inner_w + "+"
+
+    def boxed(text):
+        return "|" + text.center(inner_w) + "|"
+
+    lines = [
+        boxed("SKULLMAP v2.0.0"),
+        boxed("Multi-Cloud Attack Chain Intelligence"),
+        boxed("GCP . AWS . Azure . Oracle . K8s . Cross-Cloud"),
+        boxed("pip install skullmap"),
+    ]
 
     print("")
     for line in skull:
         print(f"{BOLD}{RED}{line}{RESET}")
     print("")
-    print(f"  {RED}{hr}{RESET}")
-    print(f"  {BOLD}{RED}  SKULLMAP v2.0.0  |  Multi-Cloud Attack Chain Intel{RESET}")
-    print(f"  {RED}  GCP . AWS . Azure . Oracle . K8s . Cross-Cloud{RESET}")
-    print(f"  {RED}  Powered by Gemini AI  |  pip install skullmap{RESET}")
-    print(f"  {RED}{hr}{RESET}")
+    print(f"  {RED}{top}{RESET}")
+    for line in lines:
+        print(f"  {BOLD}{RED}{line}{RESET}")
+    print(f"  {RED}{bottom}{RESET}")
     print("")
 
 
@@ -895,12 +905,19 @@ def breach_cost_cmd():
 
 
 @cli.command()
+@click.option("--project",  "-p", required=True, help="GCP Project ID")
+@click.option("--live",           is_flag=True,  help="Auto-refresh dashboard continuously")
+@click.option("--interval", "-i", default=300,   help="Refresh interval in seconds (with --live)")
+def dashboard(project, live, interval):
+    """🖥️  Launch the live web dashboard in your browser"""
+    from cli.engine.web_dashboard import WebDashboard
+    WebDashboard(project).launch(live=live, interval=interval)
+
+
+@cli.command()
 def version():
     """📌 Show SkullMap version"""
-    console.print("  💀 SkullMap v2.0.0",                              style="bold red")
-    console.print("  Multi-Cloud Attack Chain Intelligence",            style="bold red")
-    console.print("  GCP | AWS | Azure | Oracle | K8s | Cross-Cloud",  style="bold red")
-    console.print("  pip install skullmap\n",                           style="bold red")
+    console.print("  SkullMap v2.0.0 — 50+ features across 6 clouds\n", style="bold red")
 
 
 # ─────────────────────────────────────────────
