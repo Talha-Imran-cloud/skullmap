@@ -27,19 +27,41 @@ SUSPICIOUS_PACKAGES = {
 }
 
 # Secret patterns to detect in code
+# NOTE: patterns that look for a "keyword near a quoted value" require an
+# assignment-like operator (`=` or `:`) directly before the quote. This
+# avoids matching the keyword when it just appears nearby in unrelated code
+# (e.g. a list item "Secrets", or a variable/method call like `secret.get(...)`).
 SECRET_PATTERNS = {
     "AWS Access Key":        r"AKIA[0-9A-Z]{16}",
-    "AWS Secret Key":        r"(?i)aws.{0,20}secret.{0,20}['\"][0-9a-zA-Z/+]{40}['\"]",
+    "AWS Secret Key":        r"(?i)aws.{0,20}secret[a-z_]*\s*[:=]\s*['\"][0-9a-zA-Z/+]{40}['\"]",
     "GCP API Key":           r"AIza[0-9A-Za-z\\-_]{35}",
     "GCP Service Account":   r"\"type\":\s*\"service_account\"",
-    "Azure Client Secret":   r"(?i)azure.{0,20}secret.{0,20}['\"][0-9a-zA-Z]{32,}['\"]",
-    "Generic API Key":       r"(?i)(api[_-]?key|apikey).{0,20}['\"][0-9a-zA-Z]{20,}['\"]",
-    "Generic Secret":        r"(?i)(secret|password|passwd|pwd).{0,20}['\"][0-9a-zA-Z!@#$]{8,}['\"]",
+    "Azure Client Secret":   r"(?i)azure.{0,20}secret[a-z_]*\s*[:=]\s*['\"][0-9a-zA-Z]{32,}['\"]",
+    "Generic API Key":       r"(?i)(api[_-]?key|apikey)\s*[:=]\s*['\"][0-9a-zA-Z]{20,}['\"]",
+    "Generic Secret":        r"(?i)(secret|password|passwd|pwd)\s*[:=]\s*['\"][0-9a-zA-Z!@#$]{8,}['\"]",
     "Private Key":           r"-----BEGIN (RSA |EC )?PRIVATE KEY-----",
     "GitHub Token":          r"ghp_[0-9a-zA-Z]{36}",
     "Slack Token":           r"xox[baprs]-[0-9a-zA-Z]{10,}",
     "Stripe Key":            r"sk_live_[0-9a-zA-Z]{24}",
 }
+
+# Well-known placeholder/example markers. Real secrets never contain these
+# words, but docs/sample code/tests commonly use them (e.g. AWS's own
+# published example key is literally "AKIAIOSFODNN7EXAMPLE"). Any match
+# containing one of these (case-insensitive) is a false positive, not a
+# real exposed secret.
+PLACEHOLDER_MARKERS = [
+    "example", "placeholder", "dummy", "changeme", "your_key",
+    "your-key", "yourkey", "xxxxxxxx", "sample", "fake", "test_key",
+    "testkey", "1234567890", "abcdefgh", "insert_key_here",
+]
+
+def _looks_like_placeholder(matched_text):
+    """Return True if the matched snippet is an obvious example/placeholder
+    value rather than a real secret."""
+    lowered = matched_text.lower()
+    return any(marker in lowered for marker in PLACEHOLDER_MARKERS)
+
 
 # Dangerous GitHub Actions patterns
 DANGEROUS_ACTIONS = [
@@ -92,7 +114,12 @@ class SupplyChainDetector:
                         content = f.read()
 
                     for secret_name, pattern in SECRET_PATTERNS.items():
-                        matches = re.findall(pattern, content)
+                        raw_matches = list(re.finditer(pattern, content))
+                        # Drop matches that are just example/placeholder values
+                        matches = [
+                            m for m in raw_matches
+                            if not _looks_like_placeholder(m.group(0))
+                        ]
                         if matches:
                             finding = {
                                 "type":    "SUPPLY_CHAIN_SECRET_EXPOSED",

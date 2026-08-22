@@ -166,7 +166,7 @@ class AttackReplayTimeline:
 
         # Final impact
         total_time = self._format_time(
-            self._get_timing(len(steps), persona)
+            self._get_timing(len(timeline), persona)
         )
         console.print()
         console.print(Panel(
