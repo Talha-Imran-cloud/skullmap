@@ -123,6 +123,7 @@ curl http://localhost:8001/api/v1/namespaces/kubernetes-dashboard/services/
             if key in finding_type:
                 return poc_templates[key]
 
+        # FIX: Closed the unterminated f-string (was missing closing """)
         return f"""
 ## Proof of Concept — {finding_type}
 
@@ -137,3 +138,78 @@ curl http://localhost:8001/api/v1/namespaces/kubernetes-dashboard/services/
 - Attack chain possible
 
 ### Evidence:
+```bash
+# Use appropriate CLI tool to verify access
+# Example: gcloud, aws, az, kubectl
+```
+"""
+
+    def generate_report(self, finding):
+        finding_type = finding.get("type", "UNKNOWN")
+        resource     = finding.get("resource", "unknown-resource")
+        cvss_info    = self._get_cvss(finding_type)
+        cvss_score   = cvss_info["score"]
+        cvss_vector  = cvss_info["vector"]
+        min_b, max_b, severity = self._get_bounty_range(cvss_score)
+        platform     = PLATFORM_SEVERITY.get(severity, {"hackerone": "low", "bugcrowd": "P4"})
+        poc          = self._generate_poc(None, finding)
+
+        report = {
+            "title":        f"Security Misconfiguration: {finding_type} on {resource}",
+            "severity":     severity,
+            "cvss_score":   cvss_score,
+            "cvss_vector":  cvss_vector,
+            "bounty_range": f"${min_b:,} - ${max_b:,}",
+            "hackerone":    platform["hackerone"],
+            "bugcrowd":     platform["bugcrowd"],
+            "poc":          poc,
+            "finding":      finding,
+            "timestamp":    datetime.now().isoformat(),
+        }
+        self.reports.append(report)
+        return report
+
+    def display_reports(self):
+        if not self.reports:
+            console.print("[yellow]No bug bounty reports generated.[/yellow]")
+            return
+
+        console.print(Panel(
+            f"[bold red]BUG BOUNTY REPORTS — {self.target.upper()}[/bold red]\n"
+            f"Total Findings: {len(self.reports)}",
+            border_style="red"
+        ))
+
+        for i, report in enumerate(self.reports, 1):
+            severity_color = {
+                "Critical": "red",
+                "High":     "orange3",
+                "Medium":   "yellow",
+                "Low":      "green",
+            }.get(report["severity"], "white")
+
+            table = Table(title=f"Finding #{i}: {report['title']}", border_style=severity_color)
+            table.add_column("Field",  style="bold cyan", width=20)
+            table.add_column("Value",  style="white")
+
+            table.add_row("Severity",     f"[{severity_color}]{report['severity']}[/{severity_color}]")
+            table.add_row("CVSS Score",   str(report["cvss_score"]))
+            table.add_row("CVSS Vector",  report["cvss_vector"])
+            table.add_row("Bounty Range", report["bounty_range"])
+            table.add_row("HackerOne",    report["hackerone"])
+            table.add_row("Bugcrowd",     report["bugcrowd"])
+            table.add_row("Timestamp",    report["timestamp"])
+
+            console.print(table)
+            console.print(Panel(report["poc"], title="Proof of Concept", border_style="dim"))
+            console.print()
+
+    def run(self):
+        if not self.findings:
+            console.print("[yellow]No findings to report.[/yellow]")
+            return
+
+        for finding in self.findings:
+            self.generate_report(finding)
+
+        self.display_reports()
