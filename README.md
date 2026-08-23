@@ -11,7 +11,7 @@
                                      |_|    
 ```
 
-# SkullMap v2.0.3
+# SkullMap v2.0.7
 
 ### Multi-Cloud Attack Chain Intelligence Tool
 
